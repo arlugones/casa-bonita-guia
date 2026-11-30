@@ -1,1359 +1,1119 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Casa Bonita · Guía interactiva bilingüe de ingreso y uso de electrodomésticos en Edificio Cielo, Quito.">
+<meta name="description" content="Casa Bonita · Guía interactiva bilingüe de ingreso, servicios del edificio y equipos en Edificio Cielo, Quito.">
 <link rel="icon" type="image/svg+xml" href="assets/brand/casabonita-icono.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Casa Bonita · Guía interactiva | Edificio Cielo · Quito</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Casa Bonita · Guía del estudio (Edificio Cielo, Quito)</title>
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("casabonita-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
 <style>
+
 :root{
-  --ink:#3b3a33;
-  --muted:#646359;
-  --paper:#f6f1e4;
-  --card:#ffffff;
-  --line:#e3dccb;
-  --olive:#a39c72;
-  --sage:#dde5d8;
-  --sage-soft:#eef2ea;
-  --sage-dark:#6f8862;
-  --accent:#566d4b;
-  --warn-bg:#fbf5e8;
-  --warn-line:#ead8b1;
+  --bg:#faf8f3;
+  --surface:#ffffff;
+  --surface-tint:#f4f1ea;
+  --ink:#24231f;
+  --muted:#5a5950;
+  --line:#e3ddd1;
+  --accent:#445c3b;
+  --accent-on:#ffffff;
+  --accent-soft:#edf2ea;
+  --warn-bg:#faf3e2;
+  --warn-accent:#9a7b3c;
+
+  --header-bg:rgba(250,248,243,0.94);
+  --header-ink:#24231f;
+  --header-muted:#5a5950;
+  --header-line:#e3ddd1;
+
+  --seg-bg:#efece4;
+  --seg-line:#dfd9cb;
+  --seg-muted:#5a5950;
+  --seg-active-bg:#ffffff;
+  --seg-active-ink:#24231f;
+
+  --rail-bg:#f7f4ec;
+  --rail-ink:#24231f;
+  --rail-muted:#5a5950;
+  --rail-line:#e3ddd1;
+  --rail-hover:#eeeae0;
+  --rail-active-bg:#ffffff;
+  --rail-active-ink:#24231f;
+  --rail-active-muted:#445c3b;
+  --rail-accent:#445c3b;
+  --rail-thumb-bg:#ffffff;
+
+  --stage-dark:#1c231e;
+  --stage-light:#f3f0e8;
+
   --font-display:"Cormorant Garamond",Georgia,serif;
   --font-sans:"Montserrat",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --radius:20px;
-  --shadow:0 12px 30px rgba(59,58,51,.07);
+  --text-heading:1.5rem;
+  --text-body:1rem;
+  --text-sm:0.875rem;
 }
+
+html[data-theme="dark"]{
+  --bg:#161714;
+  --surface:#1f211d;
+  --surface-tint:#272a24;
+  --ink:#f3efe4;
+  --muted:#b9b5a6;
+  --line:#33372f;
+  --accent:#9ec28e;
+  --accent-on:#142014;
+  --accent-soft:rgba(158,194,142,0.14);
+  --warn-bg:rgba(212,179,106,0.13);
+  --warn-accent:#d4b36a;
+
+  --header-bg:rgba(22,23,20,0.94);
+  --header-ink:#f3efe4;
+  --header-muted:#b9b5a6;
+  --header-line:#33372f;
+
+  --seg-bg:#262923;
+  --seg-line:#383d34;
+  --seg-muted:#b9b5a6;
+  --seg-active-bg:#f3efe4;
+  --seg-active-ink:#1b1d19;
+
+  --rail-bg:#1a1c18;
+  --rail-ink:#f3efe4;
+  --rail-muted:#b9b5a6;
+  --rail-line:#33372f;
+  --rail-hover:rgba(243,239,228,0.07);
+  --rail-active-bg:#2a2e27;
+  --rail-active-ink:#ffffff;
+  --rail-active-muted:#9ec28e;
+  --rail-accent:#9ec28e;
+  --rail-thumb-bg:#f3efe4;
+
+  --stage-dark:#111411;
+  --stage-light:#272a24;
+}
+
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--paper);
+  background:var(--bg);
   color:var(--ink);
   font-family:var(--font-sans);
-  line-height:1.55;
+  font-size:var(--text-body);
+  line-height:1.58;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
 }
-button,input{font:inherit}
-.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+button,input,a{font:inherit}
+img{max-width:100%}
 
 /* Language visibility */
 .lang-en{display:none !important}
 html[lang="en"] .lang-es{display:none !important}
 html[lang="en"] .lang-en{display:inline !important}
 
-/* Header & Typographic Hierarchy */
-.hero{padding:28px 0 22px}
-.topbar{
+/* Sticky Single-Line Masthead */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:var(--header-bg);
+  color:var(--header-ink);
+  border-bottom:1px solid var(--header-line);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.header-inner{
+  width:min(1240px,calc(100% - 32px));
+  margin:auto;
+  min-height:70px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:16px;
-  padding-bottom:16px;
-  border-bottom:1px solid rgba(163,156,114,.35);
+  padding:10px 0;
 }
-.brand-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand-logo{height:46px;width:auto;display:block;flex:none}
-.brand-divider{width:1px;height:26px;background:rgba(163,156,114,.45);display:block}
-.pill-place{
-  background:var(--sage-soft);
-  border:1px solid #d5e0d4;
-  color:var(--sage-dark);
-  border-radius:999px;
-  padding:5px 12px;
-  font-size:.73rem;
-  font-weight:600;
-  letter-spacing:.03em;
-}
-.lang{
-  border:1px solid var(--line);
-  border-radius:999px;
-  background:#fff;
-  padding:4px;
+.brand-block{
   display:flex;
-  gap:4px;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+  margin-right:auto;
+}
+.brand-logo{
+  height:42px;
+  width:auto;
+  display:block;
   flex:none;
-  box-shadow:0 2px 8px rgba(0,0,0,.03);
 }
-.lang button{
+.brand-sep{
+  width:1px;
+  height:24px;
+  background:var(--header-line);
+  flex:none;
+}
+.brand-place{
+  font-size:var(--text-sm);
+  font-weight:500;
+  color:var(--header-muted);
+  white-space:nowrap;
+}
+.header-utils{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:none;
+}
+.theme-seg button{
+  padding:7px 9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.theme-seg svg{
+  width:16px;
+  height:16px;
+  display:block;
+}
+
+/* Connected Segmented Controls */
+.seg-nav{
+  display:inline-flex;
+  align-items:center;
+  background:var(--seg-bg);
+  border:1px solid var(--seg-line);
+  border-radius:10px;
+  padding:3px;
+  gap:2px;
+}
+.seg-nav button{
   border:0;
   background:transparent;
-  border-radius:999px;
+  color:var(--seg-muted);
+  font-size:var(--text-sm);
+  font-weight:600;
   padding:7px 14px;
-  color:var(--muted);
-  font-weight:700;
-  font-size:.8rem;
+  border-radius:7px;
   cursor:pointer;
-  transition:.15s ease;
+  white-space:nowrap;
+  transition:background-color 180ms cubic-bezier(0.22,1,0.36,1),color 180ms cubic-bezier(0.22,1,0.36,1);
 }
-.lang button.active{background:var(--sage);color:var(--ink)}
-.hero-body{padding-top:22px}
-.hero-kicker{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  text-transform:uppercase;
-  letter-spacing:.18em;
-  font-size:.72rem;
-  color:var(--sage-dark);
-  font-weight:700;
-  margin-bottom:8px;
-}
-.hero-kicker::before{
-  content:"";
-  width:22px;
-  height:1.5px;
-  background:var(--olive);
-  display:inline-block;
-}
-.hero h1{
-  font-family:var(--font-display);
-  font-weight:600;
-  font-size:clamp(2.25rem,5.2vw,3.75rem);
-  line-height:1.02;
-  letter-spacing:-.02em;
-  margin:0 0 12px;
-  max-width:780px;
-}
-.hero h1 em{
-  font-style:italic;
-  color:var(--accent);
-}
-.hero-sub{
-  max-width:660px;
-  color:var(--muted);
-  margin:0;
-  font-size:.98rem;
-  font-weight:400;
-}
-.hero-nav{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:16px;
-}
-.hero-link{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:7px 13px;
-  border-radius:999px;
-  background:#fff;
-  border:1px solid var(--line);
-  color:var(--ink);
-  text-decoration:none;
-  font-size:.79rem;
-  font-weight:600;
-  transition:.15s ease;
-}
-.hero-link:hover{border-color:var(--sage-dark);background:var(--sage-soft);color:var(--accent)}
-@media(max-width:600px){
-  .brand-logo{height:36px}
-  .brand-divider{display:none}
-  .topbar{padding-bottom:14px;align-items:flex-start}
-  .hero-body{padding-top:18px}
-  .hero-sub{font-size:.92rem}
+.seg-nav button:hover{color:var(--seg-active-ink)}
+.seg-nav button.active{
+  background:var(--seg-active-bg);
+  color:var(--seg-active-ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
 }
 
-/* Notice & toolbar */
-.notice{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  background:var(--sage-soft);
-  border:1px solid #dbe4d9;
-  border-radius:16px;
-  padding:14px 18px;
-  margin:18px 0 22px;
-  color:#415245;
-  font-size:.92rem;
+/* Main Shell */
+.shell{
+  width:min(1240px,calc(100% - 32px));
+  margin:0 auto;
+  padding:28px 0 48px;
 }
-.notice strong{display:block;color:var(--ink);margin-bottom:2px}
-.toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.chip{
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--muted);
-  border-radius:999px;
-  padding:7px 14px;
-  font-size:.82rem;
-  font-weight:650;
-  cursor:pointer;
-  transition:.15s ease;
-}
-.chip:hover{border-color:#bfd0be;color:var(--ink)}
-.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
-.quick-count{font-size:.82rem;color:var(--muted)}
 
-/* Featured Interactive Section */
-.featured-stack{display:flex;flex-direction:column;gap:24px;margin-bottom:30px}
-.featured{
-  background:var(--card);
-  border:1px solid #d5e0d4;
-  border-radius:24px;
-  padding:22px;
-  box-shadow:var(--shadow);
-}
-.featured-head{
+/* Compact Opening Title Bar */
+.page-intro{
   display:flex;
+  align-items:baseline;
   justify-content:space-between;
-  align-items:flex-start;
   gap:16px;
   flex-wrap:wrap;
-  margin-bottom:18px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
 }
-.badge-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.badge-verified{
-  background:var(--accent);
-  color:#fff;
-  font-size:.7rem;
-  font-weight:700;
-  letter-spacing:.07em;
-  text-transform:uppercase;
-  padding:4px 10px;
-  border-radius:999px;
-}
-.badge-model{
-  background:var(--sage-soft);
-  color:var(--sage-dark);
-  font-size:.74rem;
-  font-weight:700;
-  padding:4px 10px;
-  border-radius:999px;
-}
-.featured-head h2{
+.page-intro h1{
   font-family:var(--font-display);
   font-weight:600;
-  font-size:clamp(1.65rem,2.8vw,2.2rem);
+  font-size:clamp(2rem,3.4vw,2.75rem);
+  line-height:1.06;
+  letter-spacing:-0.025em;
   margin:0;
-  line-height:1.08;
-  letter-spacing:-.015em;
+  color:var(--ink);
 }
-.featured-head p{margin:6px 0 0;color:var(--muted);font-size:.9rem}
-.featured-head p.model-sub{
-  margin:3px 0 0;
-  font-size:.78rem;
-  font-weight:500;
+.page-intro p{
+  margin:0;
+  font-size:var(--text-body);
   color:var(--muted);
-  opacity:.85;
-  letter-spacing:.03em;
+  max-width:54ch;
 }
-.card-model-sub{
-  margin:3px 0 0;
-  font-size:.73rem;
-  font-weight:500;
-  color:var(--muted);
-  opacity:.85;
-  letter-spacing:.03em;
-}
-.view-switch{
-  display:flex;
-  gap:4px;
-  background:var(--paper);
+
+/* WORKBENCH: APPLIANCES (Sidebar/Strip + Single Active Stage) */
+.workbench{
+  display:grid;
+  grid-template-columns:268px minmax(0,1fr);
+  gap:0;
   border:1px solid var(--line);
-  border-radius:999px;
-  padding:4px;
-  flex-wrap:wrap;
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--surface);
 }
-.view-switch button{
+.app-rail{
+  background:var(--rail-bg);
+  color:var(--rail-ink);
+  border-right:1px solid var(--rail-line);
+  display:flex;
+  flex-direction:column;
+  padding:14px 10px;
+  gap:4px;
+}
+.rail-heading{
+  font-size:var(--text-sm);
+  font-weight:600;
+  color:var(--rail-muted);
+  padding:6px 12px 10px;
+  margin:0;
+  border-bottom:1px solid var(--rail-line);
+}
+.rail-list{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-top:6px;
+}
+.rail-item{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:left;
   border:0;
   background:transparent;
-  border-radius:999px;
-  padding:7px 13px;
-  font-size:.8rem;
-  font-weight:650;
-  color:var(--muted);
+  color:var(--rail-ink);
+  padding:10px 12px;
+  border-radius:10px;
   cursor:pointer;
+  transition:background-color 180ms cubic-bezier(0.22,1,0.36,1),color 180ms cubic-bezier(0.22,1,0.36,1);
 }
-.view-switch button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.rail-item:hover{background:var(--rail-hover)}
+.rail-item.active{
+  background:var(--rail-active-bg);
+  color:var(--rail-active-ink);
+}
+.rail-item.active::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:10px;
+  bottom:10px;
+  width:3px;
+  border-radius:3px;
+  background:var(--rail-accent);
+}
+.rail-thumb{
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  background:var(--rail-thumb-bg);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  padding:3px;
+}
+.rail-thumb.dark-photo{background:#151916}
+.rail-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.rail-meta{min-width:0;flex:1}
+.rail-name{
+  display:block;
+  font-size:var(--text-sm);
+  font-weight:600;
+  line-height:1.28;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.rail-model{
+  display:block;
+  font-size:var(--text-sm);
+  color:var(--rail-muted);
+  line-height:1.3;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  opacity:.88;
+}
+.rail-item.active .rail-model{color:var(--rail-active-muted)}
 
-/* Interactive Workspace */
-.interactive-layout{
+/* Active Appliance Workspace */
+.active-pane{
+  padding:28px 32px 32px;
+  min-width:0;
+  background:var(--surface);
+}
+.pane-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
+}
+.pane-head > div:first-child{
+  flex:1 1 320px;
+  min-width:0;
+}
+.pane-head h2{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:var(--text-heading);
+  line-height:1.12;
+  letter-spacing:-0.015em;
+  margin:0;
+  color:var(--ink);
+}
+.pane-sub{
+  margin:4px 0 0;
+  font-size:var(--text-sm);
+  color:var(--muted);
+}
+.pane-lead{
+  margin:8px 0 0;
+  font-size:var(--text-body);
+  color:var(--muted);
+  max-width:60ch;
+}
+
+/* Stage + Inspector Split */
+.pane-grid{
   display:grid;
-  grid-template-columns:minmax(290px,450px) minmax(0,1fr);
-  gap:22px;
+  grid-template-columns:minmax(290px,460px) minmax(0,1fr);
+  gap:32px;
   align-items:start;
 }
-.stage-box{
-  background:#141716;
-  border-radius:18px;
-  padding:14px;
-  border:1px solid #2b312d;
+.stage-col{min-width:0}
+.stage-surface{
+  background:var(--stage-dark);
+  border-radius:14px;
+  padding:16px;
 }
-.stage-box.light-stage{
-  background:#f1f3ee;
-  border-color:#d8dfd6;
+.stage-surface.light-stage{
+  background:var(--stage-light);
+  border:1px solid var(--line);
 }
-.stage-box.light-stage .stage-caption{color:#536156}
 .stage-frame{
   position:relative;
   width:100%;
   margin:auto;
-  border-radius:12px;
+  border-radius:10px;
   overflow:hidden;
-  background:#0f1110;
+  background:#111512;
   user-select:none;
 }
-.stage-box.light-stage .stage-frame{background:#fff;border:1px solid #e2e6de}
+.stage-surface.light-stage .stage-frame{background:#fff}
 .stage-frame.panel-narrow{max-width:295px}
 .stage-frame.front-narrow{max-width:305px}
 .stage-frame.front-blender{max-width:225px}
-.stage-frame img{
-  display:block;
-  width:100%;
-  height:auto;
-}
-.stage-frame img.boost-glass{
-  filter:brightness(1.68) contrast(1.16);
-}
-.stage-caption{
+.stage-frame img{display:block;width:100%;height:auto}
+.stage-frame img.boost-glass{filter:brightness(1.68) contrast(1.16)}
+.stage-hint{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:8px;
-  row-gap:4px;
+  gap:10px;
   flex-wrap:wrap;
-  margin-top:10px;
-  color:#c5cfc7;
-  font-size:.76rem;
+  margin-top:12px;
+  font-size:var(--text-sm);
+  color:var(--muted);
 }
 
-/* Standard transparent-center hotspots */
+/* Interactive Hotspots & Callouts */
 .hotspot{
   position:absolute;
-  border:2px solid rgba(44,110,73,.88);
-  background:rgba(44,110,73,.06);
-  border-radius:10px;
+  border:2px solid rgba(74,148,96,.92);
+  background:rgba(74,148,96,.08);
+  border-radius:8px;
   cursor:pointer;
-  transition:all .16s ease;
   padding:0;
   display:flex;
   align-items:flex-start;
   justify-content:flex-end;
+  transition:background-color 160ms cubic-bezier(0.22,1,0.36,1),border-color 160ms cubic-bezier(0.22,1,0.36,1),box-shadow 160ms cubic-bezier(0.22,1,0.36,1);
 }
-.stage-box:not(.light-stage) .hotspot{
-  border-color:rgba(110,231,160,.82);
-  background:rgba(44,110,73,.05);
+.stage-surface:not(.light-stage) .hotspot{
+  border-color:rgba(134,239,172,.86);
+  background:rgba(74,222,128,.06);
 }
 .hotspot:hover,.hotspot:focus-visible{
-  background:rgba(74,222,128,.18);
+  background:rgba(74,222,128,.2);
   border-color:#22c55e;
-  box-shadow:0 0 0 3px rgba(74,222,128,.22);
+  box-shadow:0 0 0 3px rgba(34,197,94,.24);
   outline:none;
 }
 .hotspot.active{
-  background:rgba(34,197,94,.16);
-  border-color:#15803d;
-  box-shadow:0 0 0 4px rgba(34,197,94,.35);
-  z-index:4;
+  background:rgba(74,222,128,.26);
+  border-color:#fff;
+  box-shadow:0 0 0 3px rgba(34,197,94,.45);
+  z-index:3;
 }
-.stage-box:not(.light-stage) .hotspot.active{
-  border-color:#ffffff;
+.stage-surface.light-stage .hotspot.active{
+  border-color:#445c3b;
+  background:rgba(68,92,59,.2);
+  box-shadow:0 0 0 3px rgba(68,92,59,.28);
 }
 .hotspot.round{border-radius:999px}
 .hotspot-num{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:20px;
-  height:20px;
-  padding:0 5px;
+  min-width:24px;
+  height:24px;
+  padding:0 6px;
+  margin:3px;
   border-radius:999px;
-  background:#22c55e;
-  color:#082012;
-  font-size:.69rem;
-  font-weight:800;
-  transform:translate(45%,-45%);
-  box-shadow:0 2px 6px rgba(0,0,0,.45);
-}
-.hotspot.active .hotspot-num{
-  background:#14532d;
+  background:#1f3b2a;
   color:#fff;
-  transform:translate(45%,-45%) scale(1.12);
+  font-size:var(--text-sm);
+  font-weight:700;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
 }
-.stage-box:not(.light-stage) .hotspot.active .hotspot-num{
-  background:#fff;
-  color:#123823;
-}
+.hotspot.active .hotspot-num{background:#22c55e;color:#0a2214}
+.stage-surface.light-stage .hotspot.active .hotspot-num{background:#445c3b;color:#fff}
 
-/* Staggered Callout Stage for compact horizontal button strips */
 .callout-stage{
   position:relative;
-  background:#0c0e0d;
-  border-radius:14px;
-  border:1px solid #252b27;
+  background:#101412;
+  border-radius:10px;
   user-select:none;
 }
-.stage-box.light-stage .callout-stage{
-  background:#1f2321;
-  border-color:#cfd7ce;
-}
-.callout-img-wrap{
-  position:relative;
-  width:100%;
-  border-radius:8px;
-  overflow:hidden;
-}
-.callout-img-wrap img{
-  display:block;
-  width:100%;
-  height:auto;
-}
-.callout-img-wrap img.boost-glass{
-  filter:brightness(1.75) contrast(1.15);
-}
-.callout-svg{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:3;
-}
+.callout-img-wrap{position:relative;width:100%;border-radius:8px;overflow:hidden}
+.callout-img-wrap img{display:block;width:100%;height:auto}
+.callout-img-wrap img.boost-glass{filter:brightness(1.75) contrast(1.15)}
+.callout-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .callout-pin{
   position:absolute;
   transform:translate(-50%,-50%);
-  width:25px;
-  height:25px;
+  width:26px;
+  height:26px;
   border-radius:999px;
   border:2px solid #86efac;
   background:#1b3324;
   color:#ecfdf5;
-  font-size:.73rem;
-  font-weight:800;
+  font-size:var(--text-sm);
+  font-weight:700;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
   z-index:5;
-  transition:all .15s ease;
-  box-shadow:0 2px 8px rgba(0,0,0,.6);
+  box-shadow:0 2px 8px rgba(0,0,0,.55);
+  transition:transform 160ms cubic-bezier(0.22,1,0.36,1),background-color 160ms cubic-bezier(0.22,1,0.36,1),color 160ms cubic-bezier(0.22,1,0.36,1);
 }
 .callout-pin:hover{background:#22c55e;color:#082012;transform:translate(-50%,-50%) scale(1.08)}
-.callout-pin.active{
-  background:#ffffff;
-  border-color:#22c55e;
-  color:#0f2e1b;
-  transform:translate(-50%,-50%) scale(1.16);
-  box-shadow:0 0 0 4px rgba(34,197,94,.38);
-}
+.callout-pin.active{background:#fff;border-color:#22c55e;color:#0f2e1b;transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 0 4px rgba(34,197,94,.38)}
 .callout-ring{
   position:absolute;
   transform:translate(-50%,-50%);
   border-radius:999px;
-  border:1.5px solid rgba(134,239,172,.8);
+  border:1.5px solid rgba(134,239,172,.82);
   background:transparent;
   cursor:pointer;
   z-index:4;
   padding:0;
-  transition:all .15s ease;
+  transition:background-color 160ms cubic-bezier(0.22,1,0.36,1),border-color 160ms cubic-bezier(0.22,1,0.36,1);
 }
 .callout-ring.rect{border-radius:6px}
 .callout-ring:hover{border-color:#fff;background:rgba(134,239,172,.14)}
-.callout-ring.active{
-  border:2px solid #ffffff;
-  box-shadow:0 0 0 3px rgba(34,197,94,.45);
-  background:rgba(34,197,94,.16);
-}
+.callout-ring.active{border:2px solid #fff;box-shadow:0 0 0 3px rgba(34,197,94,.45);background:rgba(34,197,94,.18)}
 
-/* Magnified interactive touch/button bar */
+/* Enlarged Touchbar (tabular-nums Montserrat) */
 .touchbar{
   margin-top:12px;
-  background:#0b0d0c;
-  border:1px solid #2a312c;
-  border-radius:14px;
-  padding:11px 10px 12px;
+  background:#111513;
+  border-radius:10px;
+  padding:12px 10px;
 }
 .touchbar-label{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:8px;
-  row-gap:4px;
   flex-wrap:wrap;
-  font-size:.71rem;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  color:#99a89d;
-  margin-bottom:8px;
-  padding:0 4px;
+  font-size:var(--text-sm);
+  color:#b6c1b9;
+  margin-bottom:10px;
+  padding:0 2px;
 }
 .touchbar-leds{
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:22px;
+  gap:20px;
   margin:0 auto 10px;
-  padding:5px 12px;
-  border-radius:10px;
-  border:1px solid #2c342f;
-  background:#121614;
-  color:#ff4d4f;
-  font-family:"Courier New",monospace;
-  font-weight:800;
-  font-size:1.05rem;
+  padding:6px 14px;
+  border-radius:8px;
+  border:1px solid #2e3832;
+  background:#171d19;
+  color:#ff6b6b;
+  font-family:var(--font-sans);
+  font-variant-numeric:tabular-nums;
+  font-weight:700;
+  font-size:var(--text-body);
   letter-spacing:.12em;
   cursor:pointer;
   width:fit-content;
-  transition:.15s ease;
+  transition:border-color 160ms cubic-bezier(0.22,1,0.36,1),box-shadow 160ms cubic-bezier(0.22,1,0.36,1);
 }
 .touchbar-leds:hover{border-color:#86efac}
-.touchbar-leds.active{
-  border-color:#ffffff;
-  box-shadow:0 0 0 3px rgba(34,197,94,.35);
-}
+.touchbar-leds.active{border-color:#fff;box-shadow:0 0 0 3px rgba(34,197,94,.35)}
 .touchbar-leds .tb-badge{
   background:#22c55e;
   color:#082012;
-  font-family:Inter,sans-serif;
-  font-size:.66rem;
-  font-weight:800;
+  font-size:var(--text-sm);
+  font-weight:700;
   letter-spacing:0;
-  padding:1px 6px;
+  padding:1px 7px;
   border-radius:999px;
 }
 .touchbar-leds.active .tb-badge{background:#fff}
-.touchbar-row{
-  display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  gap:6px;
-}
+.touchbar-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .tb-btn{
-  position:relative;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:4px;
   padding:8px 2px 6px;
-  border-radius:11px;
-  border:1px solid #2b332e;
-  background:#151917;
+  border-radius:8px;
+  border:1px solid #2d3630;
+  background:#19201c;
   color:#f2f5f2;
   cursor:pointer;
-  transition:.15s ease;
+  transition:background-color 160ms cubic-bezier(0.22,1,0.36,1),border-color 160ms cubic-bezier(0.22,1,0.36,1);
 }
-.tb-btn:hover{border-color:#86efac;background:#1d2420}
-.tb-btn.active{
-  background:#1f3d2b;
-  border-color:#ffffff;
-  box-shadow:0 0 0 3px rgba(34,197,94,.35);
-}
-.tb-btn svg{width:24px;height:24px;display:block}
-.tb-key{
-  font-size:.73rem;
-  font-weight:800;
-  letter-spacing:-.02em;
-  line-height:1.1;
-}
-.tb-num{
-  font-size:.65rem;
-  font-weight:800;
-  color:#86efac;
-  line-height:1;
-}
+.tb-btn:hover{border-color:#86efac;background:#222c26}
+.tb-btn.active{background:#234431;border-color:#fff;box-shadow:0 0 0 2px rgba(34,197,94,.4)}
+.tb-btn svg{width:22px;height:22px;display:block}
+.tb-key{font-size:var(--text-sm);font-weight:700;line-height:1.1}
+.tb-num{font-size:var(--text-sm);font-weight:700;color:#86efac;line-height:1}
 .tb-btn.active .tb-num{color:#fff}
 .blender-legend{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
+  display:flex;
+  justify-content:space-between;
   gap:8px;
   margin-top:8px;
-  font-size:.67rem;
-  font-weight:700;
-  color:#a8b5ab;
-  text-align:center;
-}
-.blender-legend span{
-  border-top:2px solid #48544b;
-  padding-top:3px;
+  padding-top:8px;
+  border-top:1px solid #26302a;
+  font-size:var(--text-sm);
+  color:#a8b5ac;
 }
 
-/* Inspector panel */
-.inspector{display:flex;flex-direction:column;gap:14px}
-.control-pills{display:flex;flex-wrap:wrap;gap:7px}
-.ctrl-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border:1px solid var(--line);
-  background:var(--paper);
-  color:var(--ink);
-  border-radius:999px;
-  padding:6px 12px;
-  font-size:.79rem;
-  font-weight:650;
+/* Inspector Column */
+.inspector-col{min-width:0}
+.tab-strip{
+  display:flex;
+  gap:22px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:20px;
+}
+.tab-btn{
+  position:relative;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:var(--text-sm);
+  font-weight:600;
+  padding:0 0 12px;
   cursor:pointer;
-  transition:.15s ease;
+  transition:color 180ms cubic-bezier(0.22,1,0.36,1);
 }
-.ctrl-pill:hover{border-color:#a5bea7;background:#fff}
-.ctrl-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.ctrl-pill .dot{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:18px;
-  height:18px;
-  border-radius:999px;
-  background:rgba(0,0,0,.09);
-  font-size:.7rem;
-  font-weight:800;
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--accent)}
+.tab-btn.active::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:2px;
+  background:var(--accent);
 }
-.ctrl-pill.active .dot{background:rgba(255,255,255,.25)}
 
-.detail-card{
-  background:var(--sage-soft);
-  border:1px solid #d4dfd3;
-  border-radius:16px;
-  padding:16px 18px;
+/* Active Control Explanation */
+.detail-focus{
+  background:var(--surface-tint);
+  border-left:3px solid var(--accent);
+  border-radius:0 12px 12px 0;
+  padding:18px 20px;
+  margin-bottom:20px;
 }
-.detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.detail-title{font-size:1.12rem;font-weight:750;margin:0;color:var(--ink)}
-.detail-code{
-  font-size:.72rem;
+.detail-focus-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.detail-focus h3{
+  margin:0;
+  font-size:var(--text-body);
   font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  color:var(--sage-dark);
-  background:#fff;
-  border-radius:999px;
-  padding:4px 10px;
+  color:var(--ink);
 }
-.detail-desc{margin:8px 0 10px;color:#38463c;font-size:.93rem}
+.detail-focus-tag{
+  font-size:var(--text-sm);
+  font-weight:500;
+  color:var(--muted);
+}
+.detail-focus p{
+  margin:0 0 10px;
+  font-size:var(--text-body);
+  color:var(--ink);
+  max-width:65ch;
+}
+.detail-focus p:last-child{margin-bottom:0}
 .detail-how{
-  background:#fff;
-  border-radius:12px;
-  padding:11px 13px;
-  border:1px solid #e1e8df;
-  font-size:.86rem;
-  color:#414e45;
-}
-.detail-how strong{color:var(--ink)}
-.detail-tip{margin:10px 0 0;font-size:.82rem;color:var(--sage-dark);font-weight:600}
-
-/* Auto Menu reference inside inspector */
-.automenu-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:6px;
-  margin-top:10px;
-}
-.am-item{
-  background:#fff;
-  border:1px solid #e1e8df;
-  border-radius:10px;
-  padding:6px 10px;
-  font-size:.8rem;
-  display:flex;
-  gap:8px;
-  align-items:center;
-}
-.am-code{font-weight:800;color:var(--accent);min-width:28px}
-
-/* Video slot & spec footer inside inspector */
-.media-row{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  background:#fafbf8;
-  border:1px dashed #c6d2c5;
-  border-radius:14px;
-  padding:12px 14px;
-}
-.video-box{display:flex;align-items:center;gap:10px;font-size:.85rem;color:#4f5d52}
-.video-badge{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:34px;
-  height:34px;
-  border-radius:999px;
-  background:var(--sage);
-  color:var(--sage-dark);
-  font-weight:700;
-  flex:none;
-}
-.btn-link{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border:1px solid #c9d6c8;
-  background:#fff;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  font-size:var(--text-body);
   color:var(--ink);
-  text-decoration:none;
-  border-radius:999px;
-  padding:7px 13px;
-  font-size:.8rem;
-  font-weight:650;
-  cursor:pointer;
 }
-.btn-link:hover{background:var(--sage-soft)}
-.video-player{width:100%;border-radius:12px;margin-top:8px;background:#000;max-height:260px}
+.detail-tip{
+  margin-top:8px;
+  font-size:var(--text-sm);
+  color:var(--accent);
+  font-weight:500;
+}
 
-/* Self Check-in & Smart Lock Access section */
-.access-card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:22px;
-  margin-bottom:26px;
-}
-.access-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:14px;
-  flex-wrap:wrap;
-  margin-bottom:16px;
-}
-.access-head h2{
-  font:600 clamp(1.55rem,2.6vw,1.95rem)/1.1 var(--font-display);
-  margin:4px 0 4px;
-}
-.access-head p{margin:0;color:var(--muted);font-size:.9rem}
-.access-grid{
-  display:grid;
-  grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
-  gap:18px;
-  align-items:start;
-}
-.access-steps{
+/* Hairline Selectable Control Index */
+.ctrl-list{
+  list-style:none;
   margin:0;
   padding:0;
-  list-style:none;
-  display:grid;
-  gap:10px;
+  border-top:1px solid var(--line);
 }
-.access-steps li{
+.ctrl-list li{border-bottom:1px solid var(--line)}
+.ctrl-row{
+  width:100%;
   display:flex;
-  gap:10px;
-  align-items:flex-start;
-  background:#fafbf8;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:11px 13px;
-  font-size:.87rem;
-  color:#344137;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  padding:11px 8px;
+  cursor:pointer;
+  transition:background-color 160ms cubic-bezier(0.22,1,0.36,1),color 160ms cubic-bezier(0.22,1,0.36,1);
 }
-.access-num{
+.ctrl-row:hover{background:var(--surface-tint)}
+.ctrl-row.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.ctrl-idx{
   width:24px;
   height:24px;
   border-radius:999px;
-  background:var(--sage);
-  color:var(--sage-dark);
-  font-weight:800;
-  font-size:.78rem;
+  background:var(--line);
+  color:var(--ink);
+  font-size:var(--text-sm);
+  font-weight:700;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   flex:none;
-  margin-top:1px;
 }
-.access-video-card{
-  background:#fafbf8;
-  border:1px dashed #c6d2c5;
-  border-radius:16px;
-  padding:15px;
-}
-.access-video-card .video-player{
-  width:auto;
-  max-width:100%;
-  max-height:420px;
-  display:block;
-  margin:10px auto 0;
-}
+.ctrl-row.active .ctrl-idx{background:var(--accent);color:var(--accent-on)}
+.ctrl-label{font-size:var(--text-sm);line-height:1.35}
 
-/* Grid of all appliances */
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:16px;
-  margin:14px 0 16px;
-  flex-wrap:wrap;
-}
-.section-head h2{
-  font:600 clamp(1.7rem,3.1vw,2.25rem)/1.08 var(--font-display);
-  letter-spacing:-.015em;
+/* Uniform Body Lists */
+.guide-list{
+  list-style:none;
   margin:0;
+  padding:0;
+  border-top:1px solid var(--line);
 }
-.section-head p{color:var(--muted);font-size:.88rem;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  overflow:hidden;
+.guide-list li{
   display:flex;
-  flex-direction:column;
-  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
-}
-.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfdacf}
-.card.hidden{display:none}
-.card-visual{
-  height:168px;
-  background:linear-gradient(135deg,#eef2ec,#e2e9e1);
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-.card-visual.has-photo{background:#121514}
-.card-visual.has-photo.light-bg{background:#ffffff;border-bottom:1px solid var(--line)}
-.card-visual img{width:100%;height:100%;object-fit:contain;padding:8px}
-.card-visual svg{width:92%;height:86%;max-width:240px}
-.card-status{
-  position:absolute;
-  left:12px;
-  bottom:10px;
-  background:rgba(255,255,255,.92);
-  border-radius:999px;
-  padding:4px 10px;
-  font-size:.69rem;
-  font-weight:700;
-  color:#4e5c51;
-  backdrop-filter:blur(4px);
-}
-.card-status.verified{background:var(--accent);color:#fff}
-.cardbody{padding:16px;display:flex;flex-direction:column;flex:1}
-.cardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.card h3{font-size:1.05rem;margin:0;font-weight:700}
-.tag{
-  font-size:.66rem;
-  letter-spacing:.07em;
-  text-transform:uppercase;
-  color:var(--sage-dark);
-  background:var(--sage-soft);
-  border-radius:999px;
-  padding:4px 9px;
-  white-space:nowrap;
-  font-weight:700;
-}
-.desc{font-size:.86rem;color:var(--muted);margin:8px 0 14px;flex:1}
-.card-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.btn-primary{
-  border:0;
-  background:var(--ink);
-  color:#fff;
-  border-radius:999px;
-  padding:9px 15px;
-  font-size:.82rem;
-  font-weight:650;
-  cursor:pointer;
-  transition:.15s ease;
-  width:100%;
-}
-.btn-primary:hover{background:var(--accent)}
-
-/* Modal for general appliances */
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(18,24,20,.6);
-  backdrop-filter:blur(4px);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:16px;
-  z-index:50;
-}
-.modal-backdrop.open{display:flex}
-.modal{
-  background:#fff;
-  border-radius:24px;
-  width:min(940px,100%);
-  max-height:92vh;
-  overflow:auto;
-  box-shadow:0 24px 60px rgba(0,0,0,.25);
-  border:1px solid var(--line);
-  padding:22px;
-}
-.modal-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
   gap:14px;
-  padding-bottom:14px;
+  align-items:flex-start;
+  padding:14px 0;
   border-bottom:1px solid var(--line);
-  margin-bottom:18px;
+  font-size:var(--text-body);
+  color:var(--ink);
+  max-width:65ch;
 }
-.modal-close{
-  border:1px solid var(--line);
-  background:var(--paper);
-  width:38px;
-  height:38px;
-  border-radius:999px;
-  font-size:1.1rem;
-  cursor:pointer;
+.step-num{
+  font-size:var(--text-sm);
+  font-weight:700;
+  color:var(--accent);
+  min-width:22px;
+  padding-top:2px;
   flex:none;
 }
-.modal-close:hover{background:var(--sage-soft)}
-.modal-grid{
+.trouble-q{display:block;font-weight:700;color:var(--ink);margin-bottom:4px}
+.trouble-a{display:block;color:var(--muted)}
+.pdf-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:18px;
+  font-size:var(--text-sm);
+  font-weight:600;
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid var(--accent);
+  padding-bottom:2px;
+  transition:opacity 160ms cubic-bezier(0.22,1,0.36,1);
+}
+.pdf-link:hover{opacity:.75}
+
+/* Microwave A1-A10 Compact Grid */
+.automenu-grid{
   display:grid;
-  grid-template-columns:minmax(250px,380px) minmax(0,1fr);
-  gap:20px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px 14px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  font-size:var(--text-sm);
+}
+.am-item{display:flex;gap:8px;align-items:baseline}
+.am-code{font-weight:700;color:var(--accent);min-width:28px}
+
+/* STAY & BUILDING SECTION */
+.stay-shell{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:28px 32px 32px;
+}
+.stay-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
+}
+.stay-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+  gap:36px;
   align-items:start;
 }
-.schematic-stage{
-  background:linear-gradient(155deg,#eef2ec,#e1e8e0);
-  border:1px solid #d4dfd3;
-  border-radius:18px;
-  padding:18px;
-  position:relative;
+.stay-copy h2{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:var(--text-heading);
+  line-height:1.12;
+  margin:0 0 6px;
 }
-.schematic-wrap{position:relative;width:100%;max-width:320px;margin:auto}
-.schematic-wrap svg{width:100%;height:auto;display:block}
-.steps-list{margin:12px 0 0;padding-left:20px;font-size:.86rem;color:#47544a}
-.steps-list li{padding:3px 0}
-.pending-note{
-  margin-top:4px;
-  padding:9px 12px;
-  border-radius:12px;
-  background:var(--warn-bg);
-  border:1px solid var(--warn-line);
-  font-size:.79rem;
-  color:#6a5324;
+.stay-copy > p{
+  margin:0 0 18px;
+  color:var(--muted);
+  font-size:var(--text-body);
+  max-width:60ch;
 }
-.trouble-box{
-  border:1px solid var(--warn-line);
+.stay-media{
+  background:var(--surface-tint);
   border-radius:14px;
-  padding:12px 15px;
-  background:#fffdf8;
+  padding:20px;
 }
-.trouble-box summary{
-  cursor:pointer;
-  font-weight:700;
-  font-size:.9rem;
-  color:#6a5324;
-}
-.trouble-list{
-  margin:12px 0 0;
-  padding:0;
-  list-style:none;
-  display:grid;
-  gap:9px;
-}
-.trouble-item{
-  background:var(--warn-bg);
-  border:1px solid #efe0bd;
-  border-radius:11px;
-  padding:10px 12px;
-  font-size:.84rem;
-}
-.trouble-q{
+.stay-media-title{
   display:block;
+  font-size:var(--text-sm);
   font-weight:700;
   color:var(--ink);
-  margin-bottom:3px;
+  margin-bottom:12px;
 }
-.trouble-a{color:#4d4638;line-height:1.45}
-
-.footer{
-  border-top:1px solid var(--line);
-  margin-top:38px;
-  padding:22px 0 36px;
+.stay-video{
+  width:auto;
+  max-width:100%;
+  max-height:440px;
+  display:block;
+  margin:0 auto;
+  border-radius:10px;
+  background:#000;
+}
+.stay-callout{
+  margin-top:16px;
+  padding:14px 16px;
+  border-left:3px solid var(--warn-accent);
+  background:var(--warn-bg);
+  border-radius:0 10px 10px 0;
+  font-size:var(--text-sm);
+  color:var(--ink);
+}
+.stay-meta-line{
+  margin:14px 0 0;
+  font-size:var(--text-sm);
   color:var(--muted);
-  font-size:.83rem;
+}
+.qr-pair{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:12px;
+}
+.qr-store-tile{
   display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  text-decoration:none;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 10px;
+  color:var(--ink);
+  transition:transform 180ms cubic-bezier(0.22,1,0.36,1),border-color 180ms cubic-bezier(0.22,1,0.36,1);
+}
+.qr-store-tile:hover{transform:translateY(-2px);border-color:var(--accent)}
+.qr-store-tile img{
+  display:block;
+  width:100%;
+  max-width:148px;
+  height:auto;
+  margin-bottom:8px;
+  background:#fff;
+  padding:6px;
+  border-radius:8px;
+}
+.qr-store-os{
+  font-size:var(--text-sm);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.25;
+}
+.qr-store-sub{
+  font-size:var(--text-sm);
+  color:var(--accent);
+  font-weight:500;
+  line-height:1.25;
+}
+
+/* Compact WhatsApp Contact Band above Footer */
+.contact-band{
+  width:min(1240px,calc(100% - 32px));
+  margin:0 auto;
+  padding:24px 0;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
   justify-content:space-between;
-  gap:14px;
+  gap:24px;
   flex-wrap:wrap;
 }
+.contact-copy h2{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:var(--text-heading);
+  line-height:1.14;
+  margin:0 0 6px;
+  color:var(--ink);
+}
+.contact-copy p{
+  margin:0 0 10px;
+  font-size:var(--text-body);
+  color:var(--muted);
+  max-width:58ch;
+}
+.contact-wa-link{
+  display:inline-flex;
+  align-items:center;
+  font-size:var(--text-sm);
+  font-weight:600;
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid var(--accent);
+  padding-bottom:2px;
+  transition:opacity 160ms cubic-bezier(0.22,1,0.36,1);
+}
+.contact-wa-link:hover{opacity:.75}
+.contact-qr{
+  display:block;
+  flex:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px;
+  transition:transform 180ms cubic-bezier(0.22,1,0.36,1);
+}
+.contact-qr:hover{transform:scale(1.03)}
+.contact-qr img{display:block;width:112px;height:112px}
 
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .interactive-layout,.modal-grid,.access-grid{grid-template-columns:1fr}
+/* Footer */
+.site-footer{
+  width:min(1240px,calc(100% - 32px));
+  margin:0 auto;
+  padding:20px 0 36px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:var(--text-sm);
+  color:var(--muted);
 }
-@media(max-width:600px){
-  .hero{padding-top:24px}
-  .grid{grid-template-columns:1fr}
-  .featured,.modal,.access-card{padding:16px}
-  .automenu-grid{grid-template-columns:1fr}
+.site-footer a{
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:none;
+  border-bottom:1px solid var(--accent);
+}
+
+/* Responsive Breakpoints */
+@media(max-width:960px){
+  .workbench{grid-template-columns:minmax(0,1fr)}
+  .app-rail{
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+    border-right:0;
+    border-bottom:1px solid var(--rail-line);
+    padding:12px 12px 14px;
+  }
+  .rail-heading{display:none}
+  .rail-list{
+    max-width:100%;
+    flex-direction:row;
+    overflow-x:auto;
+    margin-top:0;
+    gap:8px;
+    padding-bottom:6px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(163,156,114,.55) transparent;
+  }
+  .rail-list::-webkit-scrollbar{height:5px}
+  .rail-list::-webkit-scrollbar-track{background:transparent}
+  .rail-list::-webkit-scrollbar-thumb{background:rgba(163,156,114,.45);border-radius:999px}
+  .rail-item{
+    width:auto;
+    min-width:168px;
+    flex:0 0 auto;
+    scroll-snap-align:start;
+    padding:8px 10px;
+  }
+  .rail-item.active::before{
+    left:10px;right:10px;top:auto;bottom:0;width:auto;height:3px;
+  }
+  .pane-grid,.stay-grid{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:680px){
+  .header-inner{flex-wrap:wrap;row-gap:10px;column-gap:10px;padding:10px 0}
+  .brand-block{order:1;margin-right:auto}
+  .brand-logo{height:32px}
+  .brand-sep,.brand-place{display:none}
+  .header-utils{order:2}
+  .main-nav{order:3;width:100%;display:flex}
+  .main-nav button{flex:1 1 0;text-align:center}
+  .seg-nav button{padding:6px 10px}
+  .theme-seg button{padding:6px 8px}
+  .shell{padding:18px 0 36px}
+  .active-pane,.stay-shell{padding:18px 16px 22px}
+  .pane-head .seg-nav,
+  .stay-bar .seg-nav{
+    display:flex;
+    flex-wrap:wrap;
+    width:100%;
+    max-width:100%;
+  }
+  .pane-head .seg-nav button,
+  .stay-bar .seg-nav button{
+    flex:1 1 auto;
+    text-align:center;
+    white-space:normal;
+  }
   .touchbar-row{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .view-switch{border-radius:16px;width:100%}
-  .view-switch button{flex:1 1 auto;text-align:center}
+  .automenu-grid{grid-template-columns:1fr}
+  .tab-strip{gap:16px;overflow-x:auto}
 }
-@media print{
-  .lang,.filters,.view-switch,.btn-primary,.modal-backdrop{display:none !important}
-  body{background:#fff}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0.01ms !important;animation-duration:0.01ms !important}
 }
+
 </style>
 </head>
 <body>
-<header class="wrap hero">
-  <div class="topbar">
-    <div class="brand-row">
-      <img class="brand-logo" src="assets/brand/casabonita-logo-horizontal.png" alt="Casa Bonita">
-      <span class="brand-divider" aria-hidden="true"></span>
-      <span class="pill-place">Edificio Cielo · Quito</span>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-block">
+      <img class="brand-logo" id="brandLogo" src="assets/brand/casabonita-logo-horizontal.png" alt="Casa Bonita">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-place">Edificio Cielo, Quito</span>
     </div>
-    <div class="lang" role="group" aria-label="Language selector">
-      <button class="active" id="esBtn" type="button" aria-pressed="true">ES</button>
-      <button id="enBtn" type="button" aria-pressed="false">EN</button>
-    </div>
-  </div>
-  <div class="hero-body">
-    <span class="hero-kicker">
-      <span class="lang-es">Guía del huésped · Manual interactivo</span>
-      <span class="lang-en">Guest Guide · Interactive Manual</span>
-    </span>
-    <h1>
-      <span class="lang-es">Toca cada control <em>y úsalo sin dudas.</em></span>
-      <span class="lang-en">Tap any control <em>and use it with ease.</em></span>
-    </h1>
-    <p class="hero-sub">
-      <span class="lang-es">Encuentra aquí el vídeo de ingreso con código, citófono con recepción 24/7, uso de la lavandería y los controles paso a paso de cada equipo del estudio.</span>
-      <span class="lang-en">Find your access-code entry video, 24/7 front desk intercom, building laundry steps, and interactive controls for every studio appliance.</span>
-    </p>
-    <nav class="hero-nav" aria-label="Quick sections">
-      <a class="hero-link" href="#accessGuide">
-        <span class="lang-es">🔑 Ingreso autónomo</span>
-        <span class="lang-en">🔑 Self check-in</span>
-      </a>
-      <a class="hero-link" href="#intercomGuide">
-        <span class="lang-es">📞 Citófono recepción</span>
-        <span class="lang-en">📞 Front desk intercom</span>
-      </a>
-      <a class="hero-link" href="#laundryGuide">
-        <span class="lang-es">🧺 Lavandería (KiosoftWash)</span>
-        <span class="lang-en">🧺 Laundry (KiosoftWash)</span>
-      </a>
-      <a class="hero-link" href="#verifiedStack">
-        <span class="lang-es">✦ Equipos interactivos (7)</span>
-        <span class="lang-en">✦ Interactive appliances (7)</span>
-      </a>
+    <nav class="seg-nav main-nav" aria-label="Main navigation">
+      <button type="button" id="navStay" class="active">
+        <span class="lang-es">Llegada y edificio</span>
+        <span class="lang-en">Arrival &amp; building</span>
+      </button>
+      <button type="button" id="navAppliances">
+        <span class="lang-es">Equipos</span>
+        <span class="lang-en">Appliances</span>
+      </button>
     </nav>
+    <div class="header-utils">
+      <div class="seg-nav" role="group" aria-label="Language">
+        <button type="button" id="esBtn" class="active" aria-pressed="true">ES</button>
+        <button type="button" id="enBtn" aria-pressed="false">EN</button>
+      </div>
+      <div class="seg-nav theme-seg" role="group" aria-label="Theme">
+        <button type="button" id="lightBtn" class="active" aria-pressed="true" aria-label="Tema claro" title="Tema claro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button type="button" id="darkBtn" aria-pressed="false" aria-label="Tema oscuro" title="Tema oscuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="notice">
-    <span aria-hidden="true">✦</span>
-    <div>
-      <strong>
-        <span class="lang-es">¿Primera vez usando los equipos?</span>
-        <span class="lang-en">First time using these appliances?</span>
-      </strong>
-      <span class="lang-es">Empieza tocando los controles resaltados en cada equipo verificado. Si todavía tienes alguna duda, escríbenos por el chat de tu reserva.</span>
-      <span class="lang-en">Start by tapping the highlighted controls on each verified appliance. If you still need a hand, message us anytime through your booking chat.</span>
-    </div>
+<main class="shell" id="mainWorkspace"></main>
+
+<section class="contact-band" aria-label="WhatsApp direct contact">
+  <div class="contact-copy">
+    <h2>
+      <span class="lang-es">¿Necesitas ayuda durante tu estadía?</span>
+      <span class="lang-en">Need help during your stay?</span>
+    </h2>
+    <p>
+      <span class="lang-es">Dudas sobre equipos, ingreso o reservas de áreas comunales (piscina, SPA, gimnasio, coworking o BBQ). Escanea el QR o toca el enlace para escribirnos.</span>
+      <span class="lang-en">Questions about appliances, check-in, or common-area bookings (pool, SPA, gym, coworking, or BBQ). Scan the QR code or tap the link to message us.</span>
+    </p>
+    <a class="contact-wa-link" href="https://wa.me/593983156210" target="_blank" rel="noopener">
+      WhatsApp · +593 98 315 6210
+    </a>
   </div>
+  <a class="contact-qr" href="https://wa.me/593983156210" target="_blank" rel="noopener" aria-label="QR WhatsApp +593 98 315 6210">
+    <img src="assets/qr-whatsapp-casabonita.png" width="112" height="112" alt="QR WhatsApp +593 98 315 6210">
+  </a>
+</section>
 
-  <!-- SELF CHECK-IN & SMART LOCK ACCESS -->
-  <section class="access-card" id="accessGuide" aria-label="Check-in and smart lock access">
-    <div class="access-head">
-      <div>
-        <div class="badge-row">
-          <span class="badge-verified">
-            <span class="lang-es">Check-in autónomo · Código de acceso</span>
-            <span class="lang-en">Self check-in · Access code</span>
-          </span>
-        </div>
-        <h2>
-          <span class="lang-es">Cómo ingresar al departamento</span>
-          <span class="lang-en">How to enter the apartment</span>
-        </h2>
-        <p>
-          <span class="lang-es">Ingreso con cerradura inteligente usando el código personal enviado por el chat de tu reserva.</span>
-          <span class="lang-en">Keyless smart lock entry using the personal access code sent through your booking chat.</span>
-        </p>
-      </div>
-    </div>
-    <div class="access-grid">
-      <ol class="access-steps">
-        <li>
-          <span class="access-num">1</span>
-          <div>
-            <span class="lang-es"><strong>En recepción 24/7 (Edificio Cielo):</strong> presenta tu documento de identidad físico vigente y tu código QR para habilitar el acceso al edificio y ascensores.</span>
-            <span class="lang-en"><strong>At the 24/7 front desk (Edificio Cielo):</strong> show your valid physical photo ID and QR code to validate entry and elevator access.</span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">2</span>
-          <div>
-            <span class="lang-es"><strong>En la puerta del estudio (cerradura LOKSET):</strong> toca suavemente la pantalla negra táctil para encender el teclado numérico.</span>
-            <span class="lang-en"><strong>At the studio door (LOKSET smart lock):</strong> gently tap the black touch screen to wake up the numeric keypad.</span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">3</span>
-          <div>
-            <span class="lang-es"><strong>Ingresa tu código personal + <code>#</code>:</strong> digita el código de acceso provisto por tu anfitrión y presiona la tecla <strong>#</strong> (abajo a la derecha) para confirmar (activo desde las 3:00 p. m. del check-in hasta las 11:00 a. m. del check-out).</span>
-            <span class="lang-en"><strong>Enter your personal code + <code>#</code>:</strong> type the access code provided by your host and press the <strong>#</strong> key (bottom right) to confirm (active from 3:00 PM check-in until 11:00 AM check-out).</span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">4</span>
-          <div>
-            <span class="lang-es"><strong>Abre y asegura al salir:</strong> baja la manija para abrir la puerta (tal como se ve en el vídeo). Al salir, verifica siempre que la puerta quede bien cerrada.</span>
-            <span class="lang-en"><strong>Unlock &amp; lock behind you:</strong> push the handle down to open the door (as shown in the video). Always make sure the door latches securely when leaving.</span>
-          </div>
-        </li>
-      </ol>
-      <div class="access-video-card" id="accessVideoSlot"></div>
-    </div>
-  </section>
-
-  <!-- APARTMENT INTERCOM / RECEPTION COMMUNICATION -->
-  <section class="access-card" id="intercomGuide" aria-label="Apartment intercom and reception contact">
-    <div class="access-head">
-      <div>
-        <div class="badge-row">
-          <span class="badge-verified">
-            <span class="lang-es">Recepción 24/7 · Citófono</span>
-            <span class="lang-en">24/7 Front Desk · Intercom</span>
-          </span>
-        </div>
-        <h2>
-          <span class="lang-es">Cómo usar el citófono para comunicarte con recepción</span>
-          <span class="lang-en">How to use the intercom to reach the front desk</span>
-        </h2>
-        <p>
-          <span class="lang-es">Contacto directo desde el estudio con la portería y seguridad 24/7 del Edificio Cielo.</span>
-          <span class="lang-en">Direct communication from the studio to Edificio Cielo's 24/7 security and reception desk.</span>
-        </p>
-      </div>
-    </div>
-    <div class="access-grid">
-      <ol class="access-steps">
-        <li>
-          <span class="access-num">1</span>
-          <div>
-            <span class="lang-es"><strong>Para llamar a recepción:</strong> ubica el citófono junto a la entrada del estudio y presiona el botón identificado con el ícono de conserjería / recepción (o levanta el auricular / marca la extensión de portería indicada en el equipo).</span>
-            <span class="lang-en"><strong>Calling reception:</strong> locate the intercom by the studio entrance and press the concierge / front-desk button (or lift the handset / dial the lobby extension shown on the unit).</span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">2</span>
-          <div>
-            <span class="lang-es"><strong>Cuándo usarlo:</strong> comunícate con portería si necesitas asistencia del edificio, tienes una emergencia o quieres avisar tu salida. <em>(Por reglamento del edificio, no se admiten visitas en el departamento).</em></span>
-            <span class="lang-en"><strong>When to use it:</strong> contact the front desk for building assistance, urgent issues, or check-out coordination. <em>(Per building rules, visitors are not permitted inside the apartment).</em></span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">3</span>
-          <div>
-            <span class="lang-es"><strong>Pedidos y entregas (Delivery):</strong> cuando llegue un pedido, recepción puede anunciarlo por el citófono. Por normativa del edificio, los repartidores no pueden subir: por favor baja a recibirlo en la entrada.</span>
-            <span class="lang-en"><strong>Deliveries &amp; incoming calls:</strong> when a delivery arrives, security may call via the intercom. Per building policy, couriers cannot come upstairs—please meet them at the main entrance.</span>
-          </div>
-        </li>
-      </ol>
-      <div class="access-video-card" id="intercomMediaSlot"></div>
-    </div>
-  </section>
-
-  <!-- BUILDING LAUNDRY SERVICE (KIOSOFTWASH) -->
-  <section class="access-card" id="laundryGuide" aria-label="Building laundry service KiosoftWash">
-    <div class="access-head">
-      <div>
-        <div class="badge-row">
-          <span class="badge-verified">
-            <span class="lang-es">Lavandería 24/7 · App KiosoftWash</span>
-            <span class="lang-en">24/7 Laundry · KiosoftWash App</span>
-          </span>
-        </div>
-        <h2>
-          <span class="lang-es">Cómo usar el servicio de lavandería del edificio</span>
-          <span class="lang-en">How to use the building laundry service</span>
-        </h2>
-        <p>
-          <span class="lang-es">Máquinas identificadas del 1 al 6 con conexión directa por Bluetooth y pago vía PayPal ($4,00).</span>
-          <span class="lang-en">Machines numbered 1 to 6 with direct Bluetooth pairing and PayPal payment ($4.00).</span>
-        </p>
-      </div>
-    </div>
-    <div class="access-grid">
-      <ol class="access-steps">
-        <li>
-          <span class="access-num">1</span>
-          <div>
-            <span class="lang-es"><strong>Ingresa a la app KiosoftWash:</strong> activa el <strong>Bluetooth</strong> de tu celular y abre la aplicación <strong>KiosoftWash</strong>.</span>
-            <span class="lang-en"><strong>Open the KiosoftWash app:</strong> turn on <strong>Bluetooth</strong> on your phone and open the <strong>KiosoftWash</strong> app.</span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">2</span>
-          <div>
-            <span class="lang-es"><strong>Selecciona la lavadora (1 al 6):</strong> ingresa el número de la máquina que deseas utilizar. En el Edificio Cielo están identificadas del <strong>1 al 6</strong>.</span>
-            <span class="lang-en"><strong>Select your machine (1 to 6):</strong> enter the number of the washer you want to use. Machines at Edificio Cielo are numbered <strong>1 to 6</strong>.</span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">3</span>
-          <div>
-            <span class="lang-es"><strong>Vinculación automática:</strong> la app realizará la conexión directa por Bluetooth con la lavadora seleccionada. Espera la confirmación en pantalla.</span>
-            <span class="lang-en"><strong>Automatic pairing:</strong> the app connects directly via Bluetooth to the selected machine. Wait for on-screen confirmation.</span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">4</span>
-          <div>
-            <span class="lang-es"><strong>Realiza el pago ($4,00):</strong> el valor del servicio es de <strong>$4,00</strong> mediante <strong>PayPal</strong>. La acreditación es automática e inmediata; no necesitas solicitar activación a administración.</span>
-            <span class="lang-en"><strong>Pay via PayPal ($4.00):</strong> the fee is <strong>$4.00</strong> paid through <strong>PayPal</strong>. Credit &amp; activation are automatic and immediate—no need to contact building management.</span>
-          </div>
-        </li>
-        <li>
-          <span class="access-num">5</span>
-          <div>
-            <span class="lang-es"><strong>Prepara el lavado:</strong> coloca tu ropa y lleva tu <strong>propio detergente líquido</strong> (no uses jabón en polvo). Al finalizar, retira tus prendas de inmediato.</span>
-            <span class="lang-en"><strong>Load &amp; wash:</strong> load your clothes and bring your <strong>own liquid detergent</strong> (no powder detergent). Remove your laundry promptly when finished.</span>
-          </div>
-        </li>
-      </ol>
-      <div class="access-video-card">
-        <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">
-          <svg viewBox="0 0 92 104" width="76" height="86" style="flex:none" aria-hidden="true">
-            <rect x="8" y="6" width="76" height="92" rx="12" fill="#ffffff" stroke="#6f8862" stroke-width="2.5"/>
-            <line x1="8" y1="26" x2="84" y2="26" stroke="#e3dccb" stroke-width="2"/>
-            <rect x="18" y="13" width="20" height="7" rx="3.5" fill="#dde5d8" stroke="#6f8862" stroke-width="1.2"/>
-            <circle cx="62" cy="16.5" r="3" fill="#6f8862"/>
-            <circle cx="72" cy="16.5" r="3" fill="#a39c72"/>
-            <circle cx="46" cy="59" r="24" fill="#eef2ea" stroke="#6f8862" stroke-width="2.5"/>
-            <circle cx="46" cy="59" r="16" fill="#ffffff" stroke="#a39c72" stroke-width="1.5"/>
-            <path d="M34 61c4-5 8 4 12 0s8-4 12 0" stroke="#6f8862" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>
-          <div>
-            <strong style="display:block;color:var(--ink);font-size:.94rem;margin-bottom:4px">
-              <span class="lang-es">KiosoftWash · $4,00 vía PayPal</span>
-              <span class="lang-en">KiosoftWash · $4.00 via PayPal</span>
-            </strong>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
-              <span class="badge-model">Bluetooth</span>
-              <span class="badge-model">
-                <span class="lang-es">Máquinas 1–6</span>
-                <span class="lang-en">Machines 1–6</span>
-              </span>
-              <span class="badge-model">
-                <span class="lang-es">Solo detergente líquido</span>
-                <span class="lang-en">Liquid detergent only</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="pending-note" style="margin-bottom:10px">
-          <span class="lang-es">✨ <strong>Importante:</strong> verifica que el número ingresado en la app (1–6) corresponda exactamente a la lavadora física que vas a utilizar.</span>
-          <span class="lang-en">✨ <strong>Important:</strong> make sure the machine number entered in the app (1–6) matches the exact physical washer you are using.</span>
-        </div>
-        <p style="margin:0;font-size:.82rem;color:var(--muted);line-height:1.45">
-          <span class="lang-es"><strong>Normativa del edificio:</strong> limpia el filtro de pelusa si usas secadora, no laves zapatos ni acolchados y evita colgar ropa en las ventanas del estudio.</span>
-          <span class="lang-en"><strong>Building rules:</strong> clean the dryer lint filter after use, do not wash shoes or comforters, and do not hang clothes from apartment windows.</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- VERIFIED MODELS WITH REAL PHOTOS & INTERACTIVE PANELS -->
-  <div class="featured-stack" id="verifiedStack"></div>
-
-  <!-- ALL APPLIANCES GRID -->
-  <div class="section-head">
-    <div>
-      <h2>
-        <span class="lang-es">Todos los equipos del estudio</span>
-        <span class="lang-en">All studio appliances</span>
-      </h2>
-      <p>
-        <span class="lang-es">Selecciona cualquier equipo para explorar sus controles.</span>
-        <span class="lang-en">Select any appliance to explore its controls.</span>
-      </p>
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <div class="filters" role="group" aria-label="Filter appliances">
-      <button type="button" class="chip active" data-filter="all">
-        <span class="lang-es">Todos (7)</span>
-        <span class="lang-en">All (7)</span>
-      </button>
-      <button type="button" class="chip" data-filter="verified">
-        <span class="lang-es">Con foto y modelo (7)</span>
-        <span class="lang-en">Verified photo &amp; model (7)</span>
-      </button>
-      <button type="button" class="chip" data-filter="kitchen">
-        <span class="lang-es">Cocina (6)</span>
-        <span class="lang-en">Kitchen (6)</span>
-      </button>
-      <button type="button" class="chip" data-filter="living">
-        <span class="lang-es">Entretenimiento (1)</span>
-        <span class="lang-en">Entertainment (1)</span>
-      </button>
-    </div>
-    <span class="quick-count" id="visibleCount"></span>
-  </div>
-
-  <section class="grid" id="applianceGrid" aria-label="Appliances"></section>
-</main>
-
-<footer class="wrap footer">
+<footer class="site-footer">
+  <span>Casa Bonita · Edificio Cielo, Quito</span>
   <span>
-    <span class="lang-es">Casa Bonita · Edificio Cielo · Gracias por cuidar nuestro espacio. ¡Disfruta Quito!</span>
-    <span class="lang-en">Casa Bonita · Edificio Cielo · Thank you for taking care of our space. Enjoy Quito!</span>
+    <span class="lang-es">Guía interactiva para huéspedes</span>
+    <span class="lang-en">Interactive guest guide</span>
   </span>
-  <span>Casa Bonita · Interactive Guest Guide · ES / EN</span>
 </footer>
 
-<!-- MODAL FOR GENERAL APPLIANCES -->
-<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <div class="modal-head">
-      <div>
-        <div class="badge-row" id="modalBadges"></div>
-        <h2 id="modalTitle" style="font-family:Georgia,serif;font-weight:500;margin:0;font-size:1.55rem"></h2>
-        <p id="modalSubtitle" style="margin:4px 0 0;color:var(--muted);font-size:.88rem"></p>
-      </div>
-      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar">✕</button>
-    </div>
-
-    <div class="modal-grid">
-      <div>
-        <div class="schematic-stage">
-          <div class="schematic-wrap" id="modalStage"></div>
-        </div>
-        <p style="font-size:.77rem;color:var(--muted);margin:8px 0 0;text-align:center">
-          <span class="lang-es">Haz clic en los puntos numerados para ver qué hace cada control.</span>
-          <span class="lang-en">Click the numbered dots to see what each control does.</span>
-        </p>
-      </div>
-
-      <div class="inspector">
-        <div class="control-pills" id="modalPills"></div>
-        <div class="detail-card" id="modalDetailCard" aria-live="polite"></div>
-        <div id="modalPendingNote"></div>
-        <details class="details" open style="border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:#fafbf8">
-          <summary style="cursor:pointer;font-weight:700;font-size:.88rem">
-            <span class="lang-es">Instrucciones básicas de uso</span>
-            <span class="lang-en">Basic usage steps</span>
-          </summary>
-          <ol class="steps-list" id="modalStepsList"></ol>
-        </details>
-        <div id="modalTroubleshooting"></div>
-        <div class="media-row" id="modalMediaRow"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
-/*
- * ============================================================================
- * GUÍA INTERACTIVA DE ELECTRODOMÉSTICOS — CONFIGURACIÓN DE DATOS
- * ============================================================================
- */
-
 const AUTO_MENUS = [
   { code: "A1", es: "Pizza", en: "Pizza" },
   { code: "A2", es: "Papas", en: "Potato" },
@@ -1432,7 +1192,7 @@ const APPLIANCES = [
         tag: { es: "Indicadores", en: "Displays" },
         desc: { es: "Los dígitos laterales muestran el nivel de potencia de cada zona (1–9, 'b' de Booster o 'H' de calor residual). El centro (88) muestra los minutos del temporizador.", en: "Side digits show each zone's power level (1–9, 'b' for Booster, or 'H' for hot surface). Center digits (88) show timer minutes." },
         how: { es: "Si aparece una 'u' parpadeando sobre una zona, significa que no detecta una olla compatible sobre ese círculo.", en: "If a flashing 'u' appears, it means no induction-compatible cookware is detected on that ring." },
-        tip: { es: "Si ves la letra 'H', el vidrio aún está caliente: evita tocar esa zona hasta que se enfríe.", en: "'H' means the glass is still hot—avoid touching the surface until it cools." }
+        tip: { es: "Si ves la letra 'H', el vidrio aún está caliente: evita tocar esa zona hasta que se enfríe.", en: "'H' means the glass is still hot, avoid touching the surface until it cools." }
       },
       {
         id: "cook-lock", num: 2,
@@ -1502,7 +1262,7 @@ const APPLIANCES = [
         tag: { es: "Letra B", en: "Key B" },
         desc: { es: "Entrega máxima potencia puntual (hasta 2000 W) para hervir agua o calentar aceite en cuestión de segundos.", en: "Delivers a high-power boost (up to 2000 W) to boil water or preheat pans rapidly." },
         how: { es: "Selecciona la zona frontal o posterior y toca el botón (B). El dígito de esa zona mostrará 'b'. Para salir antes, ajusta con (−).", en: "Select the front or rear zone and touch (B). That zone's digit will show 'b'. Touch (−) anytime to step back down." },
-        tip: { es: "Úsalo principalmente para hervir agua; ten los ingredientes listos porque calienta muy rápido.", en: "Best for boiling water quickly—induction heats much faster than gas." }
+        tip: { es: "Úsalo principalmente para hervir agua; ten los ingredientes listos porque calienta muy rápido.", en: "Best for boiling water quickly, induction heats much faster than gas." }
       },
       {
         id: "cook-power", num: 9,
@@ -1512,7 +1272,7 @@ const APPLIANCES = [
         tag: { es: "Encendido · Derecha", en: "Power · Right" },
         desc: { es: "Enciende todo el panel táctil o apaga inmediatamente todas las zonas de cocción activas.", en: "Powers the touch panel on, or immediately shuts off all active cooking zones." },
         how: { es: "Toca (|) una vez para encender (verás guiones o '0' en los displays). Toca (|) de nuevo al terminar para apagar toda la encimera.", en: "Tap (|) once to turn on. Tap (|) again when finished to shut off the entire cooktop." },
-        tip: { es: "El ventilador interno puede seguir sonando suavemente unos minutos después de apagar para enfriar la electrónica: es normal.", en: "The internal cooling fan may run softly for a couple of minutes after shut-off—this is normal." }
+        tip: { es: "El ventilador interno puede seguir sonando suavemente unos minutos después de apagar para enfriar la electrónica: es normal.", en: "The internal cooling fan may run softly for a couple of minutes after shut-off, this is normal." }
       }
     ]
   },
@@ -1984,7 +1744,7 @@ const APPLIANCES = [
         },
         tip: {
           es: "Para uso habitual de streaming ya está conectado por Wi-Fi.",
-          en: "Wi-Fi is already used for everyday streaming—no Ethernet cable needed."
+          en: "Wi-Fi is already used for everyday streaming, no Ethernet cable needed."
         }
       },
       {
@@ -2020,7 +1780,7 @@ const APPLIANCES = [
         },
         how: {
           es: "Enciende y apaga normalmente desde el botón rojo del control remoto; no es necesario desenchufarlo.",
-          en: "Power on/off normally with the remote's red button—no need to unplug."
+          en: "Power on/off normally with the remote's red button, no need to unplug."
         },
         tip: {
           es: "Apaga el televisor cuando salgas del estudio.",
@@ -2212,7 +1972,7 @@ const APPLIANCES = [
         customTitle: { es: "Boca ancha y empujador", en: "Wide Feed Chute & Pusher" },
         customDesc: {
           es: "La boca extra ancha admite frutas y verduras medianas. Usa siempre el empujador negro para bajar los alimentos; nunca introduzcas los dedos ni cubiertos.",
-          en: "Extra-wide chute fits medium fruits and veggies. Always use the black food pusher—never put fingers or utensils down the chute."
+          en: "Extra-wide chute fits medium fruits and veggies. Always use the black food pusher, never put fingers or utensils down the chute."
         }
       },
       {
@@ -2244,7 +2004,7 @@ const APPLIANCES = [
       ],
       en: [
         "Ensure the pulp bin (left), stainless filter basket, lid, and 1.25 L pitcher (right) are properly seated.",
-        "Lift the stainless safety locking arm over the lid until it clicks upright—the motor will not start unless locked.",
+        "Lift the stainless safety locking arm over the lid until it clicks upright, the motor will not start unless locked.",
         "Turn the dial to Speed 1 (soft fruit) or Speed 2 (hard produce like carrots/apples), or hold left for Pulse.",
         "Feed produce down the chute using the black food pusher only (never fingers).",
         "When done, turn the dial back to 0, unplug, then lower the locking arm to disassemble and rinse the filter right away."
@@ -2355,117 +2115,6 @@ const INTERCOM_GUIDE = {
   photoUrl: "",
   buttonOrExt: ""
 };
-
-function renderIntercomMedia() {
-  const slot = document.getElementById("intercomMediaSlot");
-  if (!slot) return;
-  const hasPhoto = Boolean(INTERCOM_GUIDE.photoUrl && INTERCOM_GUIDE.photoUrl.trim());
-  const extLine = INTERCOM_GUIDE.buttonOrExt && INTERCOM_GUIDE.buttonOrExt.trim()
-    ? `<div class="pending-note" style="margin-bottom:10px"><strong>${currentLang === "es" ? "Marcación directa:" : "Direct call:"}</strong> ${INTERCOM_GUIDE.buttonOrExt}</div>`
-    : "";
-
-  if (hasPhoto) {
-    slot.innerHTML = `
-      ${extLine}
-      <img src="${INTERCOM_GUIDE.photoUrl}" alt="${currentLang === "es" ? "Citófono del estudio" : "Studio intercom"}" style="width:100%;border-radius:12px;display:block;border:1px solid var(--line)">`;
-    return;
-  }
-
-  slot.innerHTML = `
-    ${extLine}
-    <div style="display:flex;gap:14px;align-items:center">
-      <svg viewBox="0 0 88 124" width="76" height="106" style="flex:none" aria-hidden="true">
-        <rect x="10" y="6" width="68" height="112" rx="12" fill="#ffffff" stroke="#6f8862" stroke-width="2.5"/>
-        <rect x="20" y="18" width="48" height="28" rx="6" fill="#eef2ea" stroke="#a39c72" stroke-width="1.5"/>
-        <circle cx="44" cy="32" r="7" fill="#6f8862"/>
-        <path d="M40.5 32.5c1.5 2 3.5 3 5.5 3.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <rect x="22" y="58" width="44" height="18" rx="9" fill="#6f8862"/>
-        <text x="44" y="70" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700" font-family="sans-serif">24/7</text>
-        <circle cx="31" cy="94" r="6" fill="#dde5d8" stroke="#6f8862" stroke-width="1.5"/>
-        <circle cx="57" cy="94" r="6" fill="#dde5d8" stroke="#6f8862" stroke-width="1.5"/>
-      </svg>
-      <div>
-        <strong style="display:block;color:var(--ink);font-size:.93rem;margin-bottom:4px">
-          ${currentLang === "es" ? "Citófono del estudio · Recepción 24/7" : "Studio intercom · 24/7 Front Desk"}
-        </strong>
-        <p style="margin:0;font-size:.83rem;color:var(--muted);line-height:1.45">
-          ${currentLang === "es"
-            ? "Ubicado junto a la puerta de entrada para comunicarte directo con conserjería ante consultas, entregas o emergencias."
-            : "Located next to the entrance door for direct communication with concierge for questions, deliveries, or urgent assistance."}
-        </p>
-      </div>
-    </div>`;
-}
-
-function renderAccessVideo() {
-  const slot = document.getElementById("accessVideoSlot");
-  if (!slot) return;
-  const hasVideo = Boolean(CHECKIN_ACCESS.videoUrl && CHECKIN_ACCESS.videoUrl.trim());
-  if (hasVideo) {
-    const posterAttr = CHECKIN_ACCESS.posterUrl ? `poster="${CHECKIN_ACCESS.posterUrl}"` : "";
-    slot.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-        <strong style="font-size:.9rem">▶ ${currentLang === "es" ? "Vídeo de ingreso con código de acceso" : "Access code entry walkthrough video"}</strong>
-      </div>
-      <video class="video-player" controls playsinline preload="metadata" ${posterAttr} src="${CHECKIN_ACCESS.videoUrl}"></video>`;
-    return;
-  }
-  slot.innerHTML = `
-    <div class="video-box">
-      <span class="video-badge">▶</span>
-      <div>
-        <strong style="display:block;color:var(--ink)">
-          ${currentLang === "es" ? "Vídeo de ingreso · Listo para subir" : "Entry walkthrough video · Ready for upload"}
-        </strong>
-        <span>
-          ${currentLang === "es"
-            ? "Espacio reservado para el vídeo paso a paso mostrando cómo ingresar al departamento con tu código de acceso."
-            : "Reserved slot for the step-by-step video showing how to unlock the studio door using your personal access code."}
-        </span>
-      </div>
-    </div>`;
-}
-
-let currentLang = "es";
-let currentFilter = "all";
-const verifiedState = {};
-APPLIANCES.filter(a => a.verified).forEach(a => {
-  verifiedState[a.id] = { view: a.defaultView || "panel", controlId: a.controls[0].id, partsNote: null };
-});
-
-let activeModalAppId = null;
-let selectedModalControl = null;
-
-function t(obj) {
-  if (!obj) return "";
-  return typeof obj === "string" ? obj : (obj[currentLang] || obj.es || "");
-}
-
-function setLanguage(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.getElementById("esBtn").classList.toggle("active", lang === "es");
-  document.getElementById("enBtn").classList.toggle("active", lang === "en");
-  document.getElementById("esBtn").setAttribute("aria-pressed", String(lang === "es"));
-  document.getElementById("enBtn").setAttribute("aria-pressed", String(lang === "en"));
-  renderAccessVideo();
-  renderIntercomMedia();
-  renderVerifiedStack();
-  renderGrid();
-  if (activeModalAppId) renderModalBody();
-}
-
-function projectRect(app, ctrl, viewMode) {
-  const r = ctrl.panelRect;
-  if (viewMode === "panel") return r;
-  const p = app.panelProjection;
-  return {
-    left: +(p.left + (r.left / 100) * p.width).toFixed(2),
-    top: +(p.top + (r.top / 100) * p.height).toFixed(2),
-    width: +((r.width / 100) * p.width).toFixed(2),
-    height: +((r.height / 100) * p.height).toFixed(2)
-  };
-}
 
 const TROUBLESHOOTING = {
   cooktop: [
@@ -2609,7 +2258,7 @@ const TROUBLESHOOTING = {
       q: { es: "Enfría poco o disparejo en estantes", en: "Weak or uneven cooling inside fridge" },
       a: {
         es: "No bloquees la placa trasera AutoSense ni los ductos No Frost con alimentos pegados al fondo, deja espacio para circular el aire frío y no introduzcas ollas calientes.",
-        en: "Leave air space in front of the rear AutoSense plate and No Frost vents—do not push food flush against the back wall or place hot pots inside."
+        en: "Leave air space in front of the rear AutoSense plate and No Frost vents, do not push food flush against the back wall or place hot pots inside."
       }
     },
     {
@@ -2645,62 +2294,57 @@ const TROUBLESHOOTING = {
   ]
 };
 
-function buildTroubleshootingHtml(app) {
-  const items = TROUBLESHOOTING[app.id];
-  if (!items || !items.length) return "";
-  const lis = items.map(it => `
-    <li class="trouble-item">
-      <span class="trouble-q">${t(it.q)}</span>
-      <span class="trouble-a">${t(it.a)}</span>
-    </li>`).join("");
-  return `
-    <details class="trouble-box">
-      <summary>
-        ${currentLang === "es" ? "⚠️ Errores comunes y soluciones (según manual)" : "⚠️ Common issues & troubleshooting (per manual)"}
-      </summary>
-      <ul class="trouble-list">${lis}</ul>
-    </details>`;
-}
 
-function buildMediaHtml(app) {
-  if (!app.specPdf) return "";
-  return `
-    <a class="btn-link" href="${app.specPdf}" target="_blank" rel="noopener">
-      📄 ${currentLang === "es" ? "Ficha técnica (PDF)" : "Spec sheet (PDF)"}
-    </a>`;
-}
+const SHORT_NAMES = {
+  cooktop: { es: "Encimera", en: "Cooktop" },
+  microwave: { es: "Microondas", en: "Microwave" },
+  blender: { es: "Licuadora", en: "Blender" },
+  coffee: { es: "Cafetera", en: "Coffee maker" },
+  tv: { es: "Smart TV", en: "Smart TV" },
+  fridge: { es: "Refrigeradora", en: "Refrigerator" },
+  juicer: { es: "Extractor", en: "Juicer" }
+};
 
-function buildDetailCardHtml(ctrl, customOverride) {
-  if (customOverride) {
-    return `
-      <div class="detail-top">
-        <h3 class="detail-title">${t(customOverride.customTitle)}</h3>
-        <span class="detail-code">${currentLang === "es" ? "Componente clave" : "Key part"}</span>
-      </div>
-      <p class="detail-desc" style="margin-bottom:0">${t(customOverride.customDesc)}</p>`;
+let currentLang = "es";
+let activeSection = "stay";
+let activeStayTab = "checkin";
+let activeAppId = "cooktop";
+const systemDarkMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem("casabonita-theme");
+    return (saved === "light" || saved === "dark") ? saved : null;
+  } catch (e) {
+    return null;
   }
+}
+let currentTheme = getSavedTheme() || (systemDarkMq && systemDarkMq.matches ? "dark" : "light");
+let activeInspectorTab = "controls";
 
-  const autoHtml = ctrl.showAutoMenus ? `
-    <div class="automenu-grid">
-      ${AUTO_MENUS.map(m => `
-        <div class="am-item">
-          <span class="am-code">${m.code}</span>
-          <span>${t(m)}</span>
-        </div>`).join("")}
-    </div>` : "";
+const appState = {};
+APPLIANCES.forEach(a => {
+  appState[a.id] = {
+    view: a.defaultView || "panel",
+    controlId: a.controls[0].id,
+    partsIdx: 0
+  };
+});
 
-  return `
-    <div class="detail-top">
-      <h3 class="detail-title">${ctrl.num}. ${t(ctrl.title)}</h3>
-      <span class="detail-code">${t(ctrl.tag)}</span>
-    </div>
-    <p class="detail-desc">${t(ctrl.desc)}</p>
-    <div class="detail-how">
-      <strong>${currentLang === "es" ? "Cómo usarlo: " : "How to use: "}</strong>${t(ctrl.how)}
-      ${autoHtml}
-    </div>
-    ${ctrl.tip ? `<p class="detail-tip">💡 ${t(ctrl.tip)}</p>` : ""}
-  `;
+function t(obj) {
+  if (!obj) return "";
+  return typeof obj === "string" ? obj : (obj[currentLang] || obj.es || "");
+}
+
+function projectRect(app, ctrl, viewMode) {
+  const r = ctrl.panelRect;
+  if (viewMode === "panel") return r;
+  const p = app.panelProjection;
+  return {
+    left: +(p.left + (r.left / 100) * p.width).toFixed(2),
+    top: +(p.top + (r.top / 100) * p.height).toFixed(2),
+    width: +((r.width / 100) * p.width).toFixed(2),
+    height: +((r.height / 100) * p.height).toFixed(2)
+  };
 }
 
 function buildTouchBarHtml(app, st) {
@@ -2708,21 +2352,21 @@ function buildTouchBarHtml(app, st) {
     return `
       <div class="touchbar">
         <div class="touchbar-label">
-          <span>${currentLang === "es" ? "Botonera ampliada (toca aquí)" : "Enlarged keypad (tap here)"}</span>
-          <span>12 SPEEDS · H/L</span>
+          <span>${currentLang === "es" ? "Botonera ampliada" : "Enlarged keypad"}</span>
+          <span>12 speeds · H/L</span>
         </div>
         <div class="touchbar-row">
           ${app.controls.map(c => `
             <button type="button"
               class="tb-btn ${c.id === st.controlId ? "active" : ""}"
               title="${c.num}. ${t(c.title)}"
-              data-vapp="${app.id}" data-vctrl="${c.id}">
+              data-vctrl="${c.id}">
               <span class="tb-key">${c.keyLabel}</span>
               <span class="tb-num">${c.num}</span>
             </button>`).join("")}
         </div>
         <div class="blender-legend">
-          <span>LOW (1–2)</span><span>MED (3–4)</span><span>HIGH (5–10)</span>
+          <span>Low (1-2)</span><span>Med (3-4)</span><span>High (5-10)</span>
         </div>
       </div>`;
   }
@@ -2732,11 +2376,11 @@ function buildTouchBarHtml(app, st) {
   return `
     <div class="touchbar">
       <div class="touchbar-label">
-        <span>${currentLang === "es" ? "Barra táctil ampliada (toca aquí)" : "Enlarged touch bar (tap here)"}</span>
+        <span>${currentLang === "es" ? "Barra táctil ampliada" : "Enlarged touch bar"}</span>
         <span>${app.model}</span>
       </div>
       ${displayCtrl ? `
-        <button type="button" class="touchbar-leds ${st.controlId === displayCtrl.id ? "active" : ""}" data-vapp="${app.id}" data-vctrl="${displayCtrl.id}">
+        <button type="button" class="touchbar-leds ${st.controlId === displayCtrl.id ? "active" : ""}" data-vctrl="${displayCtrl.id}">
           <span>8</span><span>88</span><span>8</span>
           <span class="tb-badge">1</span>
         </button>` : ""}
@@ -2745,7 +2389,7 @@ function buildTouchBarHtml(app, st) {
           <button type="button"
             class="tb-btn ${c.id === st.controlId ? "active" : ""}"
             title="${c.num}. ${t(c.title)}"
-            data-vapp="${app.id}" data-vctrl="${c.id}">
+            data-vctrl="${c.id}">
             ${COOKTOP_ICONS[c.id] || ""}
             <span class="tb-num">${c.num}</span>
           </button>`).join("")}
@@ -2753,78 +2397,77 @@ function buildTouchBarHtml(app, st) {
     </div>`;
 }
 
-function buildCalloutStageHtml(app, st) {
-  if (st.view === "front") {
-    const frameClass = app.blenderStyle ? "front-blender" : (app.frontNarrow ? "front-narrow" : "");
-    const zonesHtml = (app.fullViewZones || []).map(z => {
-      const isActive = st.controlId === z.controlId;
+function buildStageHtml(app, st) {
+  if (app.uiType === "callout-strip") {
+    if (st.view === "front") {
+      const frameClass = app.blenderStyle ? "front-blender" : (app.frontNarrow ? "front-narrow" : "");
+      const zonesHtml = (app.fullViewZones || []).map(z => {
+        const isActive = st.controlId === z.controlId;
+        return `<button type="button"
+          class="hotspot ${isActive ? "active" : ""} ${z.round ? "round" : ""}"
+          style="left:${z.left}%;top:${z.top}%;width:${z.width}%;height:${z.height}%"
+          aria-label="${z.num}"
+          data-vctrl="${z.controlId}" ${z.isStrip ? `data-switch-panel="1"` : ""}>
+          <span class="hotspot-num">${z.num}</span>
+        </button>`;
+      }).join("");
+      return `
+        <div class="stage-frame ${frameClass}">
+          <img class="${app.boostGlass ? "boost-glass" : ""}" src="${app.photoFront}" alt="${t(app.name)} ${app.model}">
+          ${zonesHtml}
+        </div>
+        ${buildTouchBarHtml(app, st)}`;
+    }
+
+    const rail = app.railPct || 11;
+    const aspect = app.panelAspect || 0.3621;
+    const total = aspect * 100 + 2 * rail;
+    const imgTop = (rail / total) * 100;
+    const imgH = ((aspect * 100) / total) * 100;
+    const topPinY = ((rail * 0.5) / total) * 100;
+    const botPinY = 100 - topPinY;
+
+    const linesSvg = app.controls.map(c => {
+      const active = c.id === st.controlId;
+      const pinY = c.pin.rail === "top" ? topPinY : botPinY;
+      const targetY = imgTop + (c.target.y / 100) * imgH + (c.pin.rail === "top" ? -(c.target.h / 100) * imgH * 0.5 : (c.target.h / 100) * imgH * 0.5);
+      const stroke = active ? "#ffffff" : "rgba(134,239,172,0.75)";
+      const sw = active ? "2.2" : "1.4";
+      return `<line x1="${c.pin.x}%" y1="${pinY.toFixed(2)}%" x2="${c.target.x}%" y2="${targetY.toFixed(2)}%" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${active ? "" : "3 2"}" />`;
+    }).join("");
+
+    const pinsHtml = app.controls.map(c => {
+      const active = c.id === st.controlId ? "active" : "";
+      const pinY = c.pin.rail === "top" ? topPinY : botPinY;
       return `<button type="button"
-        class="hotspot ${isActive ? "active" : ""} ${z.round ? "round" : ""}"
-        style="left:${z.left}%;top:${z.top}%;width:${z.width}%;height:${z.height}%"
-        aria-label="${z.num}"
-        data-vapp="${app.id}" data-vctrl="${z.controlId}" ${z.isStrip ? `data-switch-panel="1"` : ""}>
-        <span class="hotspot-num">${z.num}</span>
-      </button>`;
+        class="callout-pin ${active}"
+        style="left:${c.pin.x}%;top:${pinY.toFixed(2)}%"
+        aria-label="${c.num}. ${t(c.title)}"
+        data-vctrl="${c.id}">${c.num}</button>`;
+    }).join("");
+
+    const ringsHtml = app.controls.map(c => {
+      const active = c.id === st.controlId ? "active" : "";
+      const rectClass = c.target.rect ? "rect" : "";
+      return `<button type="button"
+        class="callout-ring ${active} ${rectClass}"
+        style="left:${c.target.x}%;top:${c.target.y}%;width:${c.target.w}%;height:${c.target.h}%"
+        aria-label="${c.num}. ${t(c.title)}"
+        data-vctrl="${c.id}"></button>`;
     }).join("");
 
     return `
-      <div class="stage-frame ${frameClass}">
-        <img class="${app.boostGlass ? "boost-glass" : ""}" src="${app.photoFront}" alt="${t(app.name)} ${app.model}">
-        ${zonesHtml}
+      <div class="callout-stage" style="padding:${rail}% 0">
+        <svg class="callout-svg" aria-hidden="true">${linesSvg}</svg>
+        ${pinsHtml}
+        <div class="callout-img-wrap">
+          <img class="${app.boostGlass ? "boost-glass" : ""}" src="${app.photoPanel}" alt="${t(app.name)} ${app.model}">
+          ${ringsHtml}
+        </div>
       </div>
       ${buildTouchBarHtml(app, st)}`;
   }
 
-  const rail = app.railPct || 11;
-  const aspect = app.panelAspect || 0.3621;
-  const total = aspect * 100 + 2 * rail;
-  const imgTop = (rail / total) * 100;
-  const imgH = ((aspect * 100) / total) * 100;
-  const topPinY = ((rail * 0.5) / total) * 100;
-  const botPinY = 100 - topPinY;
-
-  const linesSvg = app.controls.map(c => {
-    const active = c.id === st.controlId;
-    const pinY = c.pin.rail === "top" ? topPinY : botPinY;
-    const targetY = imgTop + (c.target.y / 100) * imgH + (c.pin.rail === "top" ? -(c.target.h / 100) * imgH * 0.5 : (c.target.h / 100) * imgH * 0.5);
-    const stroke = active ? "#ffffff" : "rgba(134,239,172,0.75)";
-    const sw = active ? "2.2" : "1.4";
-    return `<line x1="${c.pin.x}%" y1="${pinY.toFixed(2)}%" x2="${c.target.x}%" y2="${targetY.toFixed(2)}%" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${active ? "" : "3 2"}" />`;
-  }).join("");
-
-  const pinsHtml = app.controls.map(c => {
-    const active = c.id === st.controlId ? "active" : "";
-    const pinY = c.pin.rail === "top" ? topPinY : botPinY;
-    return `<button type="button"
-      class="callout-pin ${active}"
-      style="left:${c.pin.x}%;top:${pinY.toFixed(2)}%"
-      aria-label="${c.num}. ${t(c.title)}"
-      data-vapp="${app.id}" data-vctrl="${c.id}">${c.num}</button>`;
-  }).join("");
-
-  const ringsHtml = app.controls.map(c => {
-    const active = c.id === st.controlId ? "active" : "";
-    const rectClass = c.target.rect ? "rect" : "";
-    return `<button type="button"
-      class="callout-ring ${active} ${rectClass}"
-      style="left:${c.target.x}%;top:${c.target.y}%;width:${c.target.w}%;height:${c.target.h}%"
-      aria-label="${c.num}. ${t(c.title)}"
-      data-vapp="${app.id}" data-vctrl="${c.id}"></button>`;
-  }).join("");
-
-  return `
-    <div class="callout-stage" style="padding:${rail}% 0">
-      <svg class="callout-svg" aria-hidden="true">${linesSvg}</svg>
-      ${pinsHtml}
-      <div class="callout-img-wrap">
-        <img class="${app.boostGlass ? "boost-glass" : ""}" src="${app.photoPanel}" alt="${t(app.name)} ${app.model}">
-        ${ringsHtml}
-      </div>
-    </div>
-    ${buildTouchBarHtml(app, st)}`;
-}
-
-function buildDirectHotspotsStageHtml(app, st) {
   if (st.view === "parts" && app.photoParts && app.partsHotspots) {
     const spots = app.partsHotspots.map((p, idx) => {
       const isActive = st.partsIdx === idx;
@@ -2832,7 +2475,7 @@ function buildDirectHotspotsStageHtml(app, st) {
         class="hotspot ${isActive ? "active" : ""} ${p.round ? "round" : ""}"
         style="left:${p.left}%;top:${p.top}%;width:${p.width}%;height:${p.height}%"
         aria-label="${t(p.customTitle)}"
-        data-vapp="${app.id}" data-vpart="${idx}">
+        data-vpart="${idx}">
         <span class="hotspot-num">${idx + 1}</span>
       </button>`;
     }).join("");
@@ -2859,7 +2502,7 @@ function buildDirectHotspotsStageHtml(app, st) {
       class="hotspot ${active} ${round}"
       style="left:${r.left}%;top:${r.top}%;width:${r.width}%;height:${r.height}%"
       aria-label="${c.num}. ${t(c.title)}"
-      data-vapp="${app.id}" data-vctrl="${c.id}">
+      data-vctrl="${c.id}">
       <span class="hotspot-num">${c.num}</span>
     </button>`;
   }).join("");
@@ -2871,295 +2514,437 @@ function buildDirectHotspotsStageHtml(app, st) {
     </div>`;
 }
 
-function renderVerifiedStack() {
-  const stack = document.getElementById("verifiedStack");
-  const verifiedApps = APPLIANCES.filter(a => a.verified);
-
-  stack.innerHTML = verifiedApps.map(app => {
-    const st = verifiedState[app.id];
-    const activeCtrl = app.controls.find(c => c.id === st.controlId) || app.controls[0];
-    const maxNum = app.controls.length;
-
-    const stageInner = app.uiType === "callout-strip"
-      ? buildCalloutStageHtml(app, st)
-      : buildDirectHotspotsStageHtml(app, st);
-
-    const viewKeys = Object.keys(app.viewLabels);
-    const viewButtons = viewKeys.map(vk => `
-      <button type="button" class="${st.view === vk ? "active" : ""}" data-vapp="${app.id}" data-vview="${vk}">
-        ${t(app.viewLabels[vk])}
-      </button>`).join("");
-
-    const pillsHtml = app.controls.map(c => `
-      <button type="button"
-        class="ctrl-pill ${(st.view !== "parts" || !app.partsHotspots) && c.id === st.controlId ? "active" : ""}"
-        data-vapp="${app.id}" data-vctrl="${c.id}">
-        <span class="dot">${c.num}</span>
-        <span>${t(c.title)}</span>
-      </button>`).join("");
-
-    const partOverride = (st.view === "parts" && app.partsHotspots && st.partsIdx != null)
-      ? app.partsHotspots[st.partsIdx]
-      : (st.view === "parts" && app.partsHotspots ? app.partsHotspots[0] : null);
-
-    const stageCaptionText = (st.view === "parts" && app.partsHotspots)
-      ? (currentLang === "es" ? "Toca los puntos (1–3) para ver cada pieza" : "Tap points (1–3) to inspect parts")
-      : (currentLang === "es" ? `Toca cualquier número (1–${maxNum})` : `Tap any number (1–${maxNum})`);
-
+function buildDetailBlock(ctrl, customOverride) {
+  if (customOverride) {
     return `
-      <section class="featured" id="featured-${app.id}" aria-label="${t(app.name)} ${app.model}">
-        <div class="featured-head">
+      <div class="detail-focus">
+        <div class="detail-focus-head">
+          <h3>${t(customOverride.customTitle)}</h3>
+        </div>
+        <p>${t(customOverride.customDesc)}</p>
+        <p class="detail-how"><strong>${currentLang === "es" ? "Cómo usarlo:" : "How to use:"}</strong> ${t(customOverride.customHow)}</p>
+      </div>`;
+  }
+
+  const autoMenuGrid = ctrl.isAutoMenu ? `
+    <div class="automenu-grid">
+      ${AUTO_MENUS.map(m => `<div class="am-item"><span class="am-code">${m.code}</span><span>${m[currentLang]}</span></div>`).join("")}
+    </div>` : "";
+
+  return `
+    <div class="detail-focus">
+      <div class="detail-focus-head">
+        <h3>${ctrl.num}. ${t(ctrl.title)}</h3>
+        ${ctrl.tag ? `<span class="detail-focus-tag">${t(ctrl.tag)}</span>` : ""}
+      </div>
+      <p>${t(ctrl.desc)}</p>
+      <p class="detail-how"><strong>${currentLang === "es" ? "Cómo usarlo:" : "How to use:"}</strong> ${t(ctrl.how)}</p>
+      ${ctrl.tip ? `<p class="detail-tip">${t(ctrl.tip)}</p>` : ""}
+      ${autoMenuGrid}
+    </div>`;
+}
+
+function renderAppliancesWorkspace() {
+  const root = document.getElementById("mainWorkspace");
+  const app = APPLIANCES.find(a => a.id === activeAppId) || APPLIANCES[0];
+  const st = appState[app.id];
+  const activeCtrl = app.controls.find(c => c.id === st.controlId) || app.controls[0];
+  const partOverride = (st.view === "parts" && app.partsHotspots)
+    ? (app.partsHotspots[st.partsIdx] || app.partsHotspots[0])
+    : null;
+
+  const railHtml = APPLIANCES.map(a => `
+    <button type="button" class="rail-item ${a.id === app.id ? "active" : ""}" data-select-app="${a.id}">
+      <span class="rail-thumb ${a.lightStage ? "" : "dark-photo"}">
+        <img src="${a.photoFront}" alt="">
+      </span>
+      <span class="rail-meta">
+        <span class="rail-name">${t(SHORT_NAMES[a.id] || a.name)}</span>
+        <span class="rail-model">${a.model}</span>
+      </span>
+    </button>`).join("");
+
+  const viewKeys = Object.keys(app.viewLabels);
+  const viewSwitchHtml = viewKeys.map(vk => `
+    <button type="button" class="${st.view === vk ? "active" : ""}" data-vview="${vk}">
+      ${t(app.viewLabels[vk])}
+    </button>`).join("");
+
+  const hintText = (st.view === "parts" && app.partsHotspots)
+    ? (currentLang === "es" ? "Toca los puntos (1 a 3) en la imagen" : "Tap points (1 to 3) on the photo")
+    : (currentLang === "es" ? `Toca cualquier número (1 a ${app.controls.length}) en la foto` : `Tap any number (1 to ${app.controls.length}) on the photo`);
+
+  let inspectorContent = "";
+  if (activeInspectorTab === "controls") {
+    const listHtml = app.controls.map(c => `
+      <li>
+        <button type="button" class="ctrl-row ${(st.view !== "parts" || !app.partsHotspots) && c.id === st.controlId ? "active" : ""}" data-vctrl="${c.id}">
+          <span class="ctrl-idx">${c.num}</span>
+          <span class="ctrl-label">${t(c.title)}</span>
+        </button>
+      </li>`).join("");
+    inspectorContent = `${buildDetailBlock(activeCtrl, partOverride)}<ul class="ctrl-list">${listHtml}</ul>`;
+  } else if (activeInspectorTab === "steps") {
+    const stepsHtml = app.steps[currentLang].map((s, idx) => `
+      <li><span class="step-num">${idx + 1}.</span><span>${s}</span></li>`).join("");
+    const pdfHtml = app.specPdf ? `
+      <a class="pdf-link" href="${app.specPdf}" target="_blank" rel="noopener">
+        ${currentLang === "es" ? "Abrir ficha técnica oficial (PDF)" : "Open official manual / spec sheet (PDF)"}
+      </a>` : "";
+    inspectorContent = `<ol class="guide-list">${stepsHtml}</ol>${pdfHtml}`;
+  } else {
+    const items = TROUBLESHOOTING[app.id] || [];
+    const troubleHtml = items.map(it => `
+      <li>
+        <div>
+          <span class="trouble-q">${t(it.q)}</span>
+          <span class="trouble-a">${t(it.a)}</span>
+        </div>
+      </li>`).join("");
+    inspectorContent = `<ul class="guide-list">${troubleHtml}</ul>`;
+  }
+
+  root.innerHTML = `
+    <div class="page-intro">
+      <h1>${currentLang === "es" ? "Equipos del estudio" : "Studio appliances"}</h1>
+      <p>${currentLang === "es"
+        ? "Elige un equipo y toca los puntos numerados para ver qué hace cada control."
+        : "Pick an appliance and tap any numbered control to see how it works."}</p>
+    </div>
+
+    <div class="workbench">
+      <aside class="app-rail" aria-label="${currentLang === "es" ? "Lista de equipos" : "Appliance selector"}">
+        <p class="rail-heading">${currentLang === "es" ? "7 equipos verificados" : "7 studio appliances"}</p>
+        <div class="rail-list">${railHtml}</div>
+      </aside>
+
+      <section class="active-pane" aria-live="polite">
+        <div class="pane-head">
           <div>
-            <div class="badge-row">
-              <span class="badge-verified">
-                ${currentLang === "es" ? "Modelo verificado · Panel real" : "Verified model · Real panel"}
-              </span>
-            </div>
             <h2>${t(app.name)}</h2>
-            <p class="model-sub">${currentLang === "es" ? "Modelo" : "Model"}: ${app.model}</p>
-            <p>${t(app.short)}</p>
+            <p class="pane-sub">${currentLang === "es" ? "Modelo" : "Model"}: ${app.model}</p>
+            <p class="pane-lead">${t(app.short)}</p>
           </div>
-          <div class="view-switch" role="group" aria-label="View switch">
-            ${viewButtons}
+          <div class="seg-nav" role="group" aria-label="View switch">
+            ${viewSwitchHtml}
           </div>
         </div>
 
-        <div class="interactive-layout">
-          <div class="stage-box ${app.lightStage ? "light-stage" : ""}">
-            ${stageInner}
-            <div class="stage-caption">
-              <span>${stageCaptionText}</span>
+        <div class="pane-grid">
+          <div class="stage-col">
+            <div class="stage-surface ${app.lightStage ? "light-stage" : ""}">
+              ${buildStageHtml(app, st)}
+            </div>
+            <div class="stage-hint">
+              <span>${hintText}</span>
               <span>${app.model}</span>
             </div>
           </div>
 
-          <div class="inspector">
-            <div class="control-pills">${pillsHtml}</div>
-            <div class="detail-card" aria-live="polite">${buildDetailCardHtml(activeCtrl, partOverride)}</div>
-            <details class="details" style="border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:#fff">
-              <summary style="cursor:pointer;font-weight:700;font-size:.9rem">
-                ${currentLang === "es" ? "Ver guía rápida paso a paso y precauciones" : "Read step-by-step guide & safety tips"}
-              </summary>
-              <ol class="steps-list">${app.steps[currentLang].map(s => `<li>${s}</li>`).join("")}</ol>
-            </details>
-            ${buildTroubleshootingHtml(app)}
-            ${buildMediaHtml(app) ? `<div class="media-row">${buildMediaHtml(app)}</div>` : ""}
+          <div class="inspector-col">
+            <div class="tab-strip" role="tablist">
+              <button type="button" role="tab" class="tab-btn ${activeInspectorTab === "controls" ? "active" : ""}" data-itab="controls">
+                ${currentLang === "es" ? "Controles" : "Controls"} (${app.controls.length})
+              </button>
+              <button type="button" role="tab" class="tab-btn ${activeInspectorTab === "steps" ? "active" : ""}" data-itab="steps">
+                ${currentLang === "es" ? "Paso a paso" : "Step by step"}
+              </button>
+              <button type="button" role="tab" class="tab-btn ${activeInspectorTab === "trouble" ? "active" : ""}" data-itab="trouble">
+                ${currentLang === "es" ? "Soluciones" : "Troubleshooting"}
+              </button>
+            </div>
+            ${inspectorContent}
           </div>
         </div>
-      </section>`;
-  }).join("");
-
-  stack.querySelectorAll("[data-vctrl]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const appId = btn.getAttribute("data-vapp");
-      const ctrlId = btn.getAttribute("data-vctrl");
-      const app = APPLIANCES.find(a => a.id === appId);
-      const ctrl = app && app.controls.find(c => c.id === ctrlId);
-      verifiedState[appId].controlId = ctrlId;
-      if (ctrl && ctrl.rects) {
-        if (!ctrl.rects[verifiedState[appId].view]) {
-          verifiedState[appId].view = Object.keys(ctrl.rects)[0];
-        }
-      } else {
-        if (verifiedState[appId].view === "parts") verifiedState[appId].view = "panel";
-        if (btn.hasAttribute("data-switch-panel")) verifiedState[appId].view = "panel";
-      }
-      renderVerifiedStack();
-    });
-  });
-
-  stack.querySelectorAll("[data-vpart]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const appId = btn.getAttribute("data-vapp");
-      verifiedState[appId].partsIdx = Number(btn.getAttribute("data-vpart"));
-      renderVerifiedStack();
-    });
-  });
-
-  stack.querySelectorAll("[data-vview]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const appId = btn.getAttribute("data-vapp");
-      const newView = btn.getAttribute("data-vview");
-      const app = APPLIANCES.find(a => a.id === appId);
-      verifiedState[appId].view = newView;
-      if (newView === "parts" && verifiedState[appId].partsIdx == null) {
-        verifiedState[appId].partsIdx = 0;
-      }
-      if (app && app.controls.some(c => c.rects)) {
-        const curCtrl = app.controls.find(c => c.id === verifiedState[appId].controlId);
-        if (!curCtrl || !curCtrl.rects || !curCtrl.rects[newView]) {
-          const matchCtrl = app.controls.find(c => c.rects && c.rects[newView]);
-          if (matchCtrl) verifiedState[appId].controlId = matchCtrl.id;
-        }
-      }
-      renderVerifiedStack();
-    });
-  });
-}
-
-function renderGrid() {
-  const grid = document.getElementById("applianceGrid");
-  let visible = 0;
-
-  grid.innerHTML = APPLIANCES.map(app => {
-    const matches =
-      currentFilter === "all" ||
-      (currentFilter === "verified" && app.verified) ||
-      (currentFilter === app.category);
-    if (matches) visible++;
-
-    const visual = app.verified
-      ? `<div class="card-visual has-photo ${app.lightStage ? "light-bg" : ""}">
-           <img src="${app.photoFront}" alt="${t(app.name)}">
-           <span class="card-status verified">${currentLang === "es" ? "Panel real" : "Real panel"}</span>
-         </div>`
-      : `<div class="card-visual">
-           ${app.svg}
-           <span class="card-status">${currentLang === "es" ? "Controles interactivos" : "Interactive controls"}</span>
-         </div>`;
-
-    const tagText = app.verified
-      ? (currentLang === "es" ? "Verificado" : "Verified")
-      : (currentLang === "es" ? "Guía general" : "General guide");
-
-    const btnText = app.verified
-      ? (currentLang === "es" ? "Probar panel interactivo ↑" : "Explore real panel ↑")
-      : (currentLang === "es" ? "Clicar controles" : "Explore controls");
-
-    return `
-      <article class="card ${matches ? "" : "hidden"}">
-        ${visual}
-        <div class="cardbody">
-          <div class="cardtop">
-            <h3>${t(app.name)}</h3>
-            <span class="tag">${tagText}</span>
-          </div>
-          ${app.model ? `<p class="card-model-sub">${currentLang === "es" ? "Modelo" : "Model"}: ${app.model}</p>` : ""}
-          <p class="desc">${t(app.short)}</p>
-          <div class="card-actions">
-            <button type="button" class="btn-primary" data-open-app="${app.id}">${btnText}</button>
-          </div>
-        </div>
-      </article>`;
-  }).join("");
-
-  document.getElementById("visibleCount").textContent =
-    currentLang === "es" ? `Mostrando ${visible} de ${APPLIANCES.length} equipos` : `Showing ${visible} of ${APPLIANCES.length} appliances`;
-
-  grid.querySelectorAll("[data-open-app]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-open-app");
-      const target = document.getElementById(`featured-${id}`);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        openModal(id);
-      }
-    });
-  });
-}
-
-function openModal(appId) {
-  const app = APPLIANCES.find(a => a.id === appId);
-  if (!app) return;
-  activeModalAppId = appId;
-  selectedModalControl = app.controls[0].id;
-  renderModalBody();
-  document.getElementById("modalBackdrop").classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function closeModal() {
-  activeModalAppId = null;
-  document.getElementById("modalBackdrop").classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-function renderModalBody() {
-  const app = APPLIANCES.find(a => a.id === activeModalAppId);
-  if (!app) return;
-
-  document.getElementById("modalBadges").innerHTML = `
-    <span class="badge-model">${currentLang === "es" ? "Controles interactivos" : "Interactive controls"}</span>
-  `;
-  document.getElementById("modalTitle").textContent = t(app.name);
-  document.getElementById("modalSubtitle").textContent = t(app.short);
-
-  const stage = document.getElementById("modalStage");
-  stage.innerHTML = app.svg + app.controls.map(c => `
-    <button type="button"
-      class="hotspot ${c.id === selectedModalControl ? "active" : ""}"
-      style="left:${c.rect.left}%;top:${c.rect.top}%;width:${c.rect.width}%;height:${c.rect.height}%"
-      aria-label="${c.num}. ${t(c.title)}"
-      data-modal-ctrl="${c.id}">
-      <span class="hotspot-num">${c.num}</span>
-    </button>`).join("");
-
-  stage.querySelectorAll("[data-modal-ctrl]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      selectedModalControl = btn.getAttribute("data-modal-ctrl");
-      renderModalBody();
-    });
-  });
-
-  const pills = document.getElementById("modalPills");
-  pills.innerHTML = app.controls.map(c => `
-    <button type="button" class="ctrl-pill ${c.id === selectedModalControl ? "active" : ""}" data-modal-pill="${c.id}">
-      <span class="dot">${c.num}</span>
-      <span>${t(c.title)}</span>
-    </button>`).join("");
-
-  pills.querySelectorAll("[data-modal-pill]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      selectedModalControl = btn.getAttribute("data-modal-pill");
-      renderModalBody();
-    });
-  });
-
-  const activeCtrl = app.controls.find(c => c.id === selectedModalControl) || app.controls[0];
-  document.getElementById("modalDetailCard").innerHTML = buildDetailCardHtml(activeCtrl);
-
-  document.getElementById("modalPendingNote").innerHTML = `
-    <div class="pending-note">
-      ${currentLang === "es"
-        ? "ℹ️ Esquema interactivo general. Cuando se agregue la foto y modelo exacto de este equipo, los botones reflejarán el panel real."
-        : "ℹ️ General interactive schematic. Once the exact model and photo are added, buttons will match the physical panel."}
+      </section>
     </div>`;
 
-  document.getElementById("modalStepsList").innerHTML = app.steps[currentLang].map(s => `<li>${s}</li>`).join("");
-  document.getElementById("modalTroubleshooting").innerHTML = buildTroubleshootingHtml(app);
-  const modalMedia = buildMediaHtml(app);
-  const modalMediaEl = document.getElementById("modalMediaRow");
-  modalMediaEl.innerHTML = modalMedia;
-  modalMediaEl.style.display = modalMedia ? "flex" : "none";
+  root.querySelectorAll("[data-select-app]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeAppId = btn.getAttribute("data-select-app");
+      activeInspectorTab = "controls";
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-itab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeInspectorTab = btn.getAttribute("data-itab");
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-vctrl]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ctrlId = btn.getAttribute("data-vctrl");
+      const ctrl = app.controls.find(c => c.id === ctrlId);
+      st.controlId = ctrlId;
+      activeInspectorTab = "controls";
+      if (ctrl && ctrl.rects) {
+        if (!ctrl.rects[st.view]) st.view = Object.keys(ctrl.rects)[0];
+      } else {
+        if (st.view === "parts") st.view = "panel";
+        if (btn.hasAttribute("data-switch-panel")) st.view = "panel";
+      }
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-vpart]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      st.partsIdx = Number(btn.getAttribute("data-vpart"));
+      activeInspectorTab = "controls";
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-vview]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const newView = btn.getAttribute("data-vview");
+      st.view = newView;
+      if (newView === "parts" && st.partsIdx == null) st.partsIdx = 0;
+      if (app.controls.some(c => c.rects)) {
+        const cur = app.controls.find(c => c.id === st.controlId);
+        if (!cur || !cur.rects || !cur.rects[newView]) {
+          const match = app.controls.find(c => c.rects && c.rects[newView]);
+          if (match) st.controlId = match.id;
+        }
+      }
+      render();
+    });
+  });
 }
 
-// Global event bindings
-document.getElementById("esBtn").addEventListener("click", () => setLanguage("es"));
-document.getElementById("enBtn").addEventListener("click", () => setLanguage("en"));
+function renderStayWorkspace() {
+  const root = document.getElementById("mainWorkspace");
+  const isEs = currentLang === "es";
 
-document.querySelectorAll(".chip[data-filter]").forEach(chip => {
-  chip.addEventListener("click", () => {
-    currentFilter = chip.getAttribute("data-filter");
-    document.querySelectorAll(".chip[data-filter]").forEach(c => c.classList.remove("active"));
-    chip.classList.add("active");
-    renderGrid();
+  let bodyHtml = "";
+  if (activeStayTab === "checkin") {
+    bodyHtml = `
+      <div class="stay-grid">
+        <div class="stay-copy">
+          <h2>${isEs ? "Ingresa al departamento con tu código" : "Enter the apartment with your code"}</h2>
+          <p>${isEs
+            ? "Acceso autónomo con cerradura electrónica LOKSET usando el código enviado por el chat de tu reserva."
+            : "Keyless self check-in with the LOKSET smart lock using the code sent through your booking chat."}</p>
+          <ol class="guide-list">
+            <li><span class="step-num">1.</span><span>${isEs
+              ? "<strong>Recepción 24/7 (Edificio Cielo):</strong> presenta tu documento de identidad físico vigente y tu código QR para habilitar el ingreso al edificio y ascensores."
+              : "<strong>24/7 front desk (Edificio Cielo):</strong> present your valid physical photo ID and QR code to activate building and elevator access."}</span></li>
+            <li><span class="step-num">2.</span><span>${isEs
+              ? "<strong>En la puerta del estudio:</strong> toca suavemente la pantalla negra de la cerradura LOKSET para encender el teclado numérico."
+              : "<strong>At the studio door:</strong> gently tap the black touch screen on the LOKSET lock to wake the keypad."}</span></li>
+            <li><span class="step-num">3.</span><span>${isEs
+              ? "<strong>Digita tu código y presiona #:</strong> ingresa tu código personal y pulsa <strong>#</strong> abajo a la derecha (activo desde las 3:00 p. m. del check-in hasta las 11:00 a. m. del check-out)."
+              : "<strong>Enter your code and press #:</strong> type your personal access code and tap <strong>#</strong> at bottom right (active from 3:00 PM check-in until 11:00 AM check-out)."}</span></li>
+            <li><span class="step-num">4.</span><span>${isEs
+              ? "<strong>Abre y asegura al salir:</strong> baja la manija para abrir. Al salir, verifica siempre que la puerta quede cerrada."
+              : "<strong>Unlock and secure when leaving:</strong> push the handle down to open. Always confirm the door latches shut behind you."}</span></li>
+          </ol>
+        </div>
+        <div class="stay-media">
+          <span class="stay-media-title">${isEs ? "Vídeo de ingreso con la cerradura LOKSET" : "LOKSET smart lock entry video"}</span>
+          <video class="stay-video" controls playsinline preload="metadata" poster="${CHECKIN_ACCESS.posterUrl}" src="${CHECKIN_ACCESS.videoUrl}"></video>
+        </div>
+      </div>`;
+  } else if (activeStayTab === "intercom") {
+    bodyHtml = `
+      <div class="stay-grid">
+        <div class="stay-copy">
+          <h2>${isEs ? "Comunícate con recepción 24/7" : "Reach the 24/7 front desk"}</h2>
+          <p>${isEs
+            ? "Usa el citófono ubicado junto a la entrada del estudio para hablar directamente con seguridad y portería."
+            : "Use the intercom next to the studio door to speak directly with Edificio Cielo security and reception."}</p>
+          <ol class="guide-list">
+            <li><span class="step-num">1.</span><span>${isEs
+              ? "<strong>Llamar a recepción:</strong> presiona el botón con el ícono de conserjería o marca la extensión de portería indicada en el citófono."
+              : "<strong>Calling reception:</strong> press the concierge icon button or dial the lobby extension shown on the intercom."}</span></li>
+            <li><span class="step-num">2.</span><span>${isEs
+              ? "<strong>Cuándo usarlo:</strong> solicita asistencia del edificio, atiende avisos de portería o reporta cualquier emergencia."
+              : "<strong>When to use it:</strong> ask for building assistance, answer lobby calls, or report any urgent issue."}</span></li>
+            <li><span class="step-num">3.</span><span>${isEs
+              ? "<strong>Entregas y delivery:</strong> recepción puede avisarte cuando llegue un pedido. Los repartidores no suben; baja a recibirlo en la entrada."
+              : "<strong>Deliveries:</strong> reception may buzz you when an order arrives. Couriers cannot go upstairs, so please meet them at the main entrance."}</span></li>
+          </ol>
+        </div>
+        <div class="stay-media">
+          <span class="stay-media-title">${isEs ? "Citófono junto a la puerta" : "Intercom by the studio door"}</span>
+          <svg viewBox="0 0 120 140" width="108" height="126" style="display:block;margin:8px auto 14px" aria-hidden="true">
+            <rect x="22" y="8" width="76" height="124" rx="14" fill="#ffffff" stroke="#445c3b" stroke-width="2.5"/>
+            <rect x="34" y="22" width="52" height="32" rx="6" fill="#edf2ea" stroke="#a39c72" stroke-width="1.5"/>
+            <circle cx="60" cy="38" r="8" fill="#445c3b"/>
+            <rect x="36" y="68" width="48" height="20" rx="10" fill="#445c3b"/>
+            <text x="60" y="81" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Montserrat,sans-serif">24/7</text>
+            <circle cx="46" cy="108" r="7" fill="#dde5d8" stroke="#445c3b" stroke-width="1.5"/>
+            <circle cx="74" cy="108" r="7" fill="#dde5d8" stroke="#445c3b" stroke-width="1.5"/>
+          </svg>
+          <div class="stay-callout">
+            ${isEs
+              ? "<strong>Reglamento del edificio:</strong> no se admiten visitas externas dentro del departamento durante la estadía."
+              : "<strong>Building rule:</strong> outside visitors are not permitted inside the apartment during your stay."}
+          </div>
+        </div>
+      </div>`;
+  } else {
+    bodyHtml = `
+      <div class="stay-grid">
+        <div class="stay-copy">
+          <h2>${isEs ? "Lava tu ropa con KiosoftWash" : "Use the building laundry with KiosoftWash"}</h2>
+          <p>${isEs
+            ? "Lavandería de pago disponible 24/7 en el edificio con conexión Bluetooth y pago por PayPal."
+            : "Paid 24/7 building laundry with direct Bluetooth connection and PayPal checkout."}</p>
+          <ol class="guide-list">
+            <li><span class="step-num">1.</span><span>${isEs
+              ? "<strong>Ingresa a KiosoftWash:</strong> activa el Bluetooth de tu celular y abre la aplicación KiosoftWash."
+              : "<strong>Open KiosoftWash:</strong> enable Bluetooth on your phone and open the KiosoftWash app."}</span></li>
+            <li><span class="step-num">2.</span><span>${isEs
+              ? "<strong>Selecciona la lavadora (1 al 6):</strong> ingresa el número de la máquina que vas a utilizar. En Edificio Cielo están numeradas del 1 al 6."
+              : "<strong>Select washer 1 to 6:</strong> enter the number of the machine you want to use (numbered 1 to 6 at Edificio Cielo)."}</span></li>
+            <li><span class="step-num">3.</span><span>${isEs
+              ? "<strong>Vinculación automática:</strong> la app se conecta directo por Bluetooth con la lavadora seleccionada. Espera la confirmación."
+              : "<strong>Automatic pairing:</strong> the app connects directly via Bluetooth to the selected machine. Wait for confirmation."}</span></li>
+            <li><span class="step-num">4.</span><span>${isEs
+              ? "<strong>Paga $4,00 vía PayPal:</strong> la acreditación es automática e inmediata, sin solicitar activación a administración."
+              : "<strong>Pay $4.00 via PayPal:</strong> activation is automatic and immediate with no need to contact building management."}</span></li>
+            <li><span class="step-num">5.</span><span>${isEs
+              ? "<strong>Prepara el lavado:</strong> coloca tu ropa y lleva tu propio detergente líquido. Retira tus prendas al terminar el ciclo."
+              : "<strong>Load your laundry:</strong> add your clothes and bring your own liquid detergent. Remove clothes promptly once finished."}</span></li>
+          </ol>
+        </div>
+        <div class="stay-media">
+          <span class="stay-media-title">${isEs ? "Descarga la app KioSoft Wash" : "Download the KioSoft Wash app"}</span>
+          <div class="qr-pair">
+            <a class="qr-store-tile" href="https://play.google.com/store/apps/details?id=com.kiosoft.kiosoftwash" target="_blank" rel="noopener">
+              <img src="assets/qr-kiosoft-android.png" alt="QR KioSoft Wash Android">
+              <span class="qr-store-os">Android</span>
+              <span class="qr-store-sub">Google Play</span>
+            </a>
+            <a class="qr-store-tile" href="https://apps.apple.com/app/kiosoft-wash/id6458121942" target="_blank" rel="noopener">
+              <img src="assets/qr-kiosoft-iphone.png" alt="QR KioSoft Wash iPhone">
+              <span class="qr-store-os">iPhone</span>
+              <span class="qr-store-sub">App Store</span>
+            </a>
+          </div>
+          <p class="stay-meta-line" style="margin-top:0;text-align:center">${isEs
+            ? "Escanea con tu celular o toca tu tienda para descargarla."
+            : "Scan with your phone or tap your store to download."}</p>
+          <div class="stay-callout">
+            ${isEs
+              ? "<strong>Importante:</strong> verifica antes de pagar que el número ingresado en la aplicación (1 al 6) corresponda a la lavadora física que vas a utilizar."
+              : "<strong>Important:</strong> verify before paying that the number entered in the app (1 to 6) matches the physical machine you plan to use."}
+          </div>
+          <p class="stay-meta-line">${isEs
+            ? "Usa solo detergente líquido, limpia el filtro de pelusa si utilizas secadora, no laves zapatos ni acolchados y no cuelgues ropa en las ventanas."
+            : "Use liquid detergent only, clean the dryer lint filter after use, do not wash shoes or comforters, and never hang laundry from windows."}</p>
+        </div>
+      </div>`;
+  }
+
+  root.innerHTML = `
+    <div class="page-intro">
+      <h1>${isEs ? "Llegada y servicios del edificio" : "Arrival and building services"}</h1>
+      <p>${isEs
+        ? "Instrucciones directas para entrar al estudio, hablar con recepción y usar la lavandería del edificio."
+        : "Direct instructions for smart-lock entry, front desk intercom, and the building laundry."}</p>
+    </div>
+
+    <div class="stay-shell">
+      <div class="stay-bar">
+        <div class="seg-nav" role="tablist" aria-label="Building guides">
+          <button type="button" role="tab" class="${activeStayTab === "checkin" ? "active" : ""}" data-staytab="checkin">
+            ${isEs ? "Ingreso con código" : "Access code entry"}
+          </button>
+          <button type="button" role="tab" class="${activeStayTab === "intercom" ? "active" : ""}" data-staytab="intercom">
+            ${isEs ? "Citófono 24/7" : "24/7 intercom"}
+          </button>
+          <button type="button" role="tab" class="${activeStayTab === "laundry" ? "active" : ""}" data-staytab="laundry">
+            ${isEs ? "Lavandería" : "Laundry"}
+          </button>
+        </div>
+      </div>
+      ${bodyHtml}
+    </div>`;
+
+  root.querySelectorAll("[data-staytab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeStayTab = btn.getAttribute("data-staytab");
+      render();
+    });
   });
-});
+}
 
-document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
-document.getElementById("modalBackdrop").addEventListener("click", e => {
-  if (e.target.id === "modalBackdrop") closeModal();
-});
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && activeModalAppId) closeModal();
-});
+function applyTheme(theme, persist) {
+  currentTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  const lightBtn = document.getElementById("lightBtn");
+  const darkBtn = document.getElementById("darkBtn");
+  const brandLogo = document.getElementById("brandLogo");
+  if (lightBtn && darkBtn) {
+    lightBtn.classList.toggle("active", currentTheme === "light");
+    darkBtn.classList.toggle("active", currentTheme === "dark");
+    lightBtn.setAttribute("aria-pressed", String(currentTheme === "light"));
+    darkBtn.setAttribute("aria-pressed", String(currentTheme === "dark"));
+  }
+  if (brandLogo) {
+    brandLogo.src = currentTheme === "dark"
+      ? "assets/brand/casabonita-logo-horizontal-blanco.png"
+      : "assets/brand/casabonita-logo-horizontal.png";
+  }
+  if (persist) {
+    try { localStorage.setItem("casabonita-theme", currentTheme); } catch (e) {}
+  }
+}
 
-// Initial render
-renderAccessVideo();
-renderIntercomMedia();
-renderVerifiedStack();
-renderGrid();
+function render() {
+  document.documentElement.lang = currentLang;
+  document.getElementById("esBtn").classList.toggle("active", currentLang === "es");
+  document.getElementById("enBtn").classList.toggle("active", currentLang === "en");
+  document.getElementById("esBtn").setAttribute("aria-pressed", String(currentLang === "es"));
+  document.getElementById("enBtn").setAttribute("aria-pressed", String(currentLang === "en"));
+
+  const lightBtn = document.getElementById("lightBtn");
+  const darkBtn = document.getElementById("darkBtn");
+  const lightLabel = currentLang === "es" ? "Tema claro" : "Light theme";
+  const darkLabel = currentLang === "es" ? "Tema oscuro" : "Dark theme";
+  lightBtn.setAttribute("aria-label", lightLabel);
+  lightBtn.setAttribute("title", lightLabel);
+  darkBtn.setAttribute("aria-label", darkLabel);
+  darkBtn.setAttribute("title", darkLabel);
+  applyTheme(currentTheme, false);
+
+  document.getElementById("navStay").classList.toggle("active", activeSection === "stay");
+  document.getElementById("navAppliances").classList.toggle("active", activeSection === "appliances");
+
+  if (activeSection === "appliances") {
+    renderAppliancesWorkspace();
+  } else {
+    renderStayWorkspace();
+  }
+}
+
+document.getElementById("esBtn").addEventListener("click", () => { currentLang = "es"; render(); });
+document.getElementById("enBtn").addEventListener("click", () => { currentLang = "en"; render(); });
+document.getElementById("lightBtn").addEventListener("click", () => applyTheme("light", true));
+document.getElementById("darkBtn").addEventListener("click", () => applyTheme("dark", true));
+document.getElementById("navStay").addEventListener("click", () => { activeSection = "stay"; render(); });
+document.getElementById("navAppliances").addEventListener("click", () => { activeSection = "appliances"; render(); });
+
+if (systemDarkMq) {
+  const handleSystemTheme = e => {
+    if (!getSavedTheme()) {
+      applyTheme(e.matches ? "dark" : "light", false);
+    }
+  };
+  if (systemDarkMq.addEventListener) {
+    systemDarkMq.addEventListener("change", handleSystemTheme);
+  } else if (systemDarkMq.addListener) {
+    systemDarkMq.addListener(handleSystemTheme);
+  }
+}
+
+render();
+
 </script>
 </body>
 </html>

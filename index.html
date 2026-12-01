@@ -223,7 +223,7 @@ html[lang="en"] .lang-en{display:inline !important}
 .shell{
   width:min(1240px,calc(100% - 32px));
   margin:0 auto;
-  padding:28px 0 48px;
+  padding:28px 0 24px;
 }
 
 /* Compact Opening Title Bar */
@@ -903,6 +903,51 @@ html[lang="en"] .lang-en{display:inline !important}
   line-height:1.25;
 }
 
+/* Sustainable Energy Tip Band */
+.eco-band{
+  width:min(1240px,calc(100% - 32px));
+  margin:0 auto 24px;
+  padding:22px 26px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+.eco-art{
+  flex:none;
+  width:120px;
+  height:106px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.eco-art svg{width:100%;height:100%;display:block}
+.eco-copy{min-width:0;flex:1}
+.eco-kicker{
+  display:block;
+  font-size:var(--text-sm);
+  font-weight:600;
+  color:var(--accent);
+  margin:0 0 4px;
+}
+.eco-copy h2{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:var(--text-heading);
+  line-height:1.14;
+  margin:0 0 6px;
+  color:var(--ink);
+}
+.eco-copy p{
+  margin:0;
+  font-size:var(--text-body);
+  color:var(--muted);
+  max-width:64ch;
+}
+
 /* Compact WhatsApp Contact Band above Footer */
 .contact-band{
   width:min(1240px,calc(100% - 32px));
@@ -1023,7 +1068,9 @@ html[lang="en"] .lang-en{display:inline !important}
   .main-nav button{flex:1 1 0;text-align:center}
   .seg-nav button{padding:6px 10px}
   .theme-seg button{padding:6px 8px}
-  .shell{padding:18px 0 36px}
+  .shell{padding:18px 0 20px}
+  .eco-band{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 16px}
+  .eco-art{width:104px;height:92px}
   .active-pane,.stay-shell{padding:18px 16px 22px}
   .pane-head .seg-nav,
   .stay-bar .seg-nav{
@@ -1086,6 +1133,46 @@ html[lang="en"] .lang-en{display:inline !important}
 
 <main class="shell" id="mainWorkspace"></main>
 
+<section class="eco-band" aria-label="Sustainable energy tip">
+  <div class="eco-art" aria-hidden="true">
+    <svg viewBox="0 0 128 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="64" cy="58" r="44" fill="var(--accent-soft)"/>
+      <path d="M64 14c0-3.2 2.6-5.5 5.6-5.5a4.8 4.8 0 0 1 4.6 4.7c0 2.5-1.7 4-4.2 5l-6 2.3" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M35 33.5 64 20.5l29 13" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M54 27.5h20l20 8.5 10 23-10 4-5-13v41.5c0 1.4-1.1 2.5-2.5 2.5h-45c-1.4 0-2.5-1.1-2.5-2.5V50l-5 13-10-4 10-23 20-8.5Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M54 27.5 64 35l10-7.5" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M54 27.5 50 38l11-4.5M74 27.5 78 38l-11-4.5" fill="var(--surface-tint)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+      <line x1="64" y1="35" x2="64" y2="91" stroke="var(--line)" stroke-width="1.6"/>
+      <circle cx="64" cy="48" r="1.7" fill="var(--ink)"/>
+      <circle cx="64" cy="61" r="1.7" fill="var(--ink)"/>
+      <circle cx="64" cy="74" r="1.7" fill="var(--ink)"/>
+      <path d="M47 64c1.5 7 1.5 14 0 20M81 60c-1 7-1 13 0 18" stroke="var(--accent)" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M29 98c-1.5-8.5 1-16.5 6.5-22" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M29 88c-9-1.5-15-8-14-16 8.5-.5 15 5 14 16Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M18.5 76.5 27 85" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M31.5 85c3.5-8 10.5-12 18.5-10-1.5 8-8 12.5-18.5 10Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M35.5 83.5 45.5 77" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M101 86c3.5-4.5-3.5-9 0-13.5M109 80c3.5-5-3.5-10 0-15M116 87c2.8-3.8-2.8-7.6 0-11.4" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M105 22v10M100 27h10" stroke="var(--warn-accent)" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="113" cy="36" r="1.8" fill="var(--warn-accent)"/>
+    </svg>
+  </div>
+  <div class="eco-copy">
+    <span class="eco-kicker">
+      <span class="lang-es">Pequeño gesto · Casa Bonita sostenible</span>
+      <span class="lang-en">Small habit · Sustainable Casa Bonita</span>
+    </span>
+    <h2>
+      <span class="lang-es">Cuidamos la energía: disfruta tu ropa sin plancha</span>
+      <span class="lang-en">Saving energy: stay wrinkle-free without an iron</span>
+    </h2>
+    <p>
+      <span class="lang-es">Una plancha eléctrica consume tanta potencia (~1.500–2.000 W) como más de 150 focos LED encendidos a la vez. Colgar tus prendas apenas termina el ciclo o aprovechar el vapor de la ducha ayuda a evitar arrugas, ahorrar energía y cuidar tus telas.</span>
+      <span class="lang-en">An electric iron draws as much power (~1,500–2,000 W) as over 150 LED bulbs lit at once. Hanging clothes right after the cycle or letting shower steam relax wrinkles saves energy and helps fabrics last longer.</span>
+    </p>
+  </div>
+</section>
+
 <section class="contact-band" aria-label="WhatsApp direct contact">
   <div class="contact-copy">
     <h2>
@@ -1094,7 +1181,7 @@ html[lang="en"] .lang-en{display:inline !important}
     </h2>
     <p>
       <span class="lang-es">Dudas sobre equipos, ingreso o reservas de áreas comunales (piscina, SPA, gimnasio, coworking o BBQ). Escanea el QR o toca el enlace para escribirnos.</span>
-      <span class="lang-en">Questions about appliances, check-in, or common-area bookings (pool, SPA, gym, coworking, or BBQ). Scan the QR code or tap the link to message us.</span>
+      <span class="lang-en">Need help with appliances, check-in, or building amenity reservations (pool, spa, gym, coworking, or BBQ)? Scan the QR code or tap the link below to message us.</span>
     </p>
     <a class="contact-wa-link" href="https://wa.me/593983156210" target="_blank" rel="noopener">
       WhatsApp · +593 98 315 6210
@@ -1192,7 +1279,7 @@ const APPLIANCES = [
         tag: { es: "Indicadores", en: "Displays" },
         desc: { es: "Los dígitos laterales muestran el nivel de potencia de cada zona (1–9, 'b' de Booster o 'H' de calor residual). El centro (88) muestra los minutos del temporizador.", en: "Side digits show each zone's power level (1–9, 'b' for Booster, or 'H' for hot surface). Center digits (88) show timer minutes." },
         how: { es: "Si aparece una 'u' parpadeando sobre una zona, significa que no detecta una olla compatible sobre ese círculo.", en: "If a flashing 'u' appears, it means no induction-compatible cookware is detected on that ring." },
-        tip: { es: "Si ves la letra 'H', el vidrio aún está caliente: evita tocar esa zona hasta que se enfríe.", en: "'H' means the glass is still hot, avoid touching the surface until it cools." }
+        tip: { es: "Si ves la letra 'H', el vidrio aún está caliente: evita tocar esa zona hasta que se enfríe.", en: "'H' means the glass is still hot. Avoid touching the surface until it cools." }
       },
       {
         id: "cook-lock", num: 2,
@@ -1210,7 +1297,7 @@ const APPLIANCES = [
         pin: { rail: "bottom", x: 27.0 },
         title: { es: "Temporizador (Reloj)", en: "Timer (Clock)" },
         tag: { es: "Reloj", en: "Clock icon" },
-        desc: { es: "Programa minutos para que una zona seleccionada se apague automáticamente al terminar el tiempo, o úsalo como alarma.", en: "Sets a countdown to automatically turn off a selected cooking zone, or works as a minute minder." },
+        desc: { es: "Programa minutos para que una zona seleccionada se apague automáticamente al terminar el tiempo, o úsalo como alarma.", en: "Sets a countdown to automatically turn off a selected cooking zone, or works as a standard kitchen timer." },
         how: { es: "Con una zona activa, toca el ícono del reloj y ajusta los minutos en el display central (88) usando (−) y (+).", en: "With a zone active, touch the clock icon and set the minutes on the center display (88) using (−) and (+)." },
         tip: { es: "Ideal para arroz, pasta o huevos sin riesgo de pasarte de cocción.", en: "Great for timing rice, pasta, or eggs with auto shut-off." }
       },
@@ -1262,7 +1349,7 @@ const APPLIANCES = [
         tag: { es: "Letra B", en: "Key B" },
         desc: { es: "Entrega máxima potencia puntual (hasta 2000 W) para hervir agua o calentar aceite en cuestión de segundos.", en: "Delivers a high-power boost (up to 2000 W) to boil water or preheat pans rapidly." },
         how: { es: "Selecciona la zona frontal o posterior y toca el botón (B). El dígito de esa zona mostrará 'b'. Para salir antes, ajusta con (−).", en: "Select the front or rear zone and touch (B). That zone's digit will show 'b'. Touch (−) anytime to step back down." },
-        tip: { es: "Úsalo principalmente para hervir agua; ten los ingredientes listos porque calienta muy rápido.", en: "Best for boiling water quickly, induction heats much faster than gas." }
+        tip: { es: "Úsalo principalmente para hervir agua; ten los ingredientes listos porque calienta muy rápido.", en: "Best for boiling water quickly; induction heats much faster than gas." }
       },
       {
         id: "cook-power", num: 9,
@@ -1272,7 +1359,7 @@ const APPLIANCES = [
         tag: { es: "Encendido · Derecha", en: "Power · Right" },
         desc: { es: "Enciende todo el panel táctil o apaga inmediatamente todas las zonas de cocción activas.", en: "Powers the touch panel on, or immediately shuts off all active cooking zones." },
         how: { es: "Toca (|) una vez para encender (verás guiones o '0' en los displays). Toca (|) de nuevo al terminar para apagar toda la encimera.", en: "Tap (|) once to turn on. Tap (|) again when finished to shut off the entire cooktop." },
-        tip: { es: "El ventilador interno puede seguir sonando suavemente unos minutos después de apagar para enfriar la electrónica: es normal.", en: "The internal cooling fan may run softly for a couple of minutes after shut-off, this is normal." }
+        tip: { es: "El ventilador interno puede seguir sonando suavemente unos minutos después de apagar para enfriar la electrónica: es normal.", en: "The internal cooling fan may run softly for a couple of minutes after shut-off; this is normal." }
       }
     ]
   },
@@ -1335,9 +1422,9 @@ const APPLIANCES = [
       {
         id: "mw-grill", num: 3, panelRect: { left: 30, top: 36.5, width: 16.5, height: 6 },
         title: { es: "Microondas / Grill / Combi", en: "Microwave / Grill / Combi" }, tag: { es: "Botón izquierdo", en: "Top-left button" },
-        desc: { es: "Permite elegir entre los 10 niveles de potencia del microondas, el modo Grill (dorar/gratinar) o cocción combinada.", en: "Selects among 10 microwave power levels, Grill mode (browning/crisping), or combination cooking." },
+        desc: { es: "Permite elegir entre los 10 niveles de potencia del microondas, el modo Grill (dorar/gratinar) o cocción combinada.", en: "Selects among 10 microwave power levels, Grill mode (broiling/browning), or combination cooking." },
         how: { es: "Pulsa este botón repetidamente (o pulsa y gira la perilla) hasta ver la potencia o símbolo de Grill deseado. Luego pulsa Inicio (▶), ajusta el tiempo con la perilla y vuelve a pulsar Inicio (▶).", en: "Press repeatedly (or press and turn the knob) to choose the power level or Grill mode. Press Start (▶), set the time with the knob, and press Start (▶) again." },
-        tip: { es: "Usa Grill solo para dorar o gratinar; los recipientes se calientan mucho, usa agarradera.", en: "Use Grill only for browning/grilling; dishes get very hot, so use oven mitts." }
+        tip: { es: "Usa Grill solo para dorar o gratinar; los recipientes se calientan mucho, usa agarradera.", en: "Use Grill only for browning or broiling; dishes get very hot, so use oven mitts." }
       },
       {
         id: "defrost", num: 4, panelRect: { left: 46.5, top: 36.5, width: 16.5, height: 6 },
@@ -1394,7 +1481,7 @@ const APPLIANCES = [
     name: { es: "Licuadora Holstein 12 velocidades", en: "Holstein 12-Speed Blender" },
     short: {
       es: "Vaso de vidrio 1.75 L (7 tazas) · Panel de 8 botones con rango High/Low (1–10) y Pulso P1/P2.",
-      en: "1.75 L (1.8-QT) glass jar · 8-button panel with High/Low range (1–10) & Pulse P1/P2."
+      en: "1.75 L (7-cup) glass jar · 8-button panel with High/Low range (1–10) & Pulse P1/P2."
     },
     photoFront: "assets/holstein-hh09101105-front.jpg",
     photoPanel: "assets/holstein-hh09101105-panel.jpg",
@@ -1477,7 +1564,7 @@ const APPLIANCES = [
         tag: { es: "Tecla 5", en: "Key 5" },
         desc: { es: "Velocidad 3 en rango Low o Velocidad 8 en rango High: punto intermedio versátil para cremas, sopas y batidos.", en: "Speed 3 in Low or Speed 8 in High: versatile middle range for soups, purees, and smoothies." },
         how: { es: "Mantén la tapa bien sujeta y procesa en tandas cortas si la mezcla es espesa.", en: "Keep the lid pressed and blend in short intervals for thick mixes." },
-        tip: { es: "Si licúas sopas tibias, nunca llenes más de la mitad y retira el tapón central bajo un paño.", en: "For warm soups, fill half max and vent the center cap under a towel." }
+        tip: { es: "Si licúas sopas tibias, nunca llenes más de la mitad y retira el tapón central bajo un paño.", en: "For warm soups, fill no more than halfway and vent the center cap under a kitchen towel." }
       },
       {
         id: "bl-49", num: 6, keyLabel: "4/9",
@@ -1532,7 +1619,7 @@ const APPLIANCES = [
     panelProjection: { left: 13.36, top: 11.5, width: 56.11, height: 35.95 },
     viewLabels: {
       panel: { es: "Zoom panel", en: "Panel zoom" },
-      front: { es: "Cafetera completa", en: "Full brewer" },
+      front: { es: "Cafetera completa", en: "Full coffee maker" },
       parts: { es: "Filtro y nivel de agua", en: "Filter & water tank" }
     },
     partsHotspots: [
@@ -1576,14 +1663,14 @@ const APPLIANCES = [
         tag: { es: "Botón izq.", en: "Left button" },
         desc: { es: "Inicia la preparación inmediata del café y mantiene la placa caliente; vuelve a pulsarlo para apagarla.", en: "Starts brewing right away and keeps the warming plate on; press again to switch off." },
         how: { es: "Coloca agua, café en el filtro reutilizable y la jarra en la base, luego pulsa ON/OFF una vez.", en: "Add water, coffee in the reusable filter, and place the carafe on the base, then press ON/OFF once." },
-        tip: { es: "La cafetera cuenta con apagado automático de seguridad, pero te recomendamos apagarla tras servirte.", en: "Features auto shut-off safety, though we recommend switching off after pouring." }
+        tip: { es: "La cafetera cuenta con apagado automático de seguridad, pero te recomendamos apagarla tras servirte.", en: "Includes an auto shut-off safety feature, though we still recommend turning it off after pouring." }
       },
       {
         id: "cf-led-left", num: 3, round: true,
         panelRect: { left: 24.1, top: 37.0, width: 4.8, height: 5.2 },
         title: { es: "Luz indicadora izquierda (Preparación)", en: "Left Indicator LED (Brewing / On)" },
         tag: { es: "Indicador", en: "LED" },
-        desc: { es: "Luz piloto sobre ON/OFF que indica que la cafetera está encendida preparando o manteniendo caliente el café.", en: "Pilot light above ON/OFF showing that the brewer is actively heating or keeping coffee warm." },
+        desc: { es: "Luz piloto sobre ON/OFF que indica que la cafetera está encendida preparando o manteniendo caliente el café.", en: "Indicator light above ON/OFF showing that the coffee maker is brewing or keeping coffee warm." },
         how: { es: "Se enciende al pulsar ON/OFF o cuando arranca un ciclo programado; se apaga al terminar o presionar OFF.", en: "Lights up when ON/OFF is pressed or a scheduled brew starts; turns off when switched off." },
         tip: { es: "Mientras esta luz esté encendida, la placa inferior está caliente.", en: "Whenever this light is on, the warming plate underneath is hot." }
       },
@@ -1680,7 +1767,7 @@ const APPLIANCES = [
         },
         how: {
           es: "Presión corta: enciende el TV o abre el menú de control rápido. Mantener presionado: apaga el TV (útil si no encuentras el control remoto).",
-          en: "Short press: turns TV on or opens quick menu control. Press and hold: powers TV off (handy if the remote is misplaced)."
+          en: "Short press: turns the TV on or opens the quick control menu. Press and hold: powers TV off (handy if the remote is misplaced)."
         },
         tip: {
           es: "No tapes este módulo central para que el control remoto responda bien.",
@@ -1724,7 +1811,7 @@ const APPLIANCES = [
         },
         tip: {
           es: "El manual recomienda apagar antes de conectar cables HDMI y usar conectores de bisel delgado (<10 mm).",
-          en: "For best fit, use standard slim HDMI plugs (<10 mm thick) and turn off before plugging in."
+          en: "For best fit, use standard slim HDMI plugs (<10 mm thick) and turn off the TV before plugging in cables."
         }
       },
       {
@@ -1744,7 +1831,7 @@ const APPLIANCES = [
         },
         tip: {
           es: "Para uso habitual de streaming ya está conectado por Wi-Fi.",
-          en: "Wi-Fi is already used for everyday streaming, no Ethernet cable needed."
+          en: "Wi-Fi is already set up for everyday streaming; no Ethernet cable is needed."
         }
       },
       {
@@ -1780,7 +1867,7 @@ const APPLIANCES = [
         },
         how: {
           es: "Enciende y apaga normalmente desde el botón rojo del control remoto; no es necesario desenchufarlo.",
-          en: "Power on/off normally with the remote's red button, no need to unplug."
+          en: "Power on or off normally with the remote's red button; no need to unplug."
         },
         tip: {
           es: "Apaga el televisor cuando salgas del estudio.",
@@ -1826,7 +1913,7 @@ const APPLIANCES = [
       en: [
         "Press a glass gently against the front water dispenser paddle for chilled water without opening the door.",
         "If water runs low, open the upper door and refill the removable internal door tank with drinking water only.",
-        "Temperature is preset (around 5 °C / AutoSense) on the digital panel at the top ceiling inside the fridge.",
+        "Temperature is preset (around 5 °C / 41 °F, AutoSense) on the digital panel on the top ceiling inside the fridge.",
         "Keep the rear AutoSense air tower and vents unobstructed for even cooling.",
         "Make sure both the upper fridge door and lower freezer door close fully; an alarm beeps if left ajar."
       ]
@@ -1869,7 +1956,7 @@ const APPLIANCES = [
         },
         how: {
           es: "Ya viene calibrado en un rango óptimo (alrededor de 5 °C). Puedes consultarlo al abrir la puerta sin necesidad de reajustarlo.",
-          en: "Pre-calibrated to an optimal setting (around 5 °C). No daily adjustment is needed."
+          en: "Pre-calibrated to an optimal setting (around 5 °C / 41 °F). No daily adjustment is needed."
         },
         tip: {
           es: "Evita bajarla innecesariamente al mínimo para que las frutas y bebidas no se congelen en el estante superior.",
@@ -1972,7 +2059,7 @@ const APPLIANCES = [
         customTitle: { es: "Boca ancha y empujador", en: "Wide Feed Chute & Pusher" },
         customDesc: {
           es: "La boca extra ancha admite frutas y verduras medianas. Usa siempre el empujador negro para bajar los alimentos; nunca introduzcas los dedos ni cubiertos.",
-          en: "Extra-wide chute fits medium fruits and veggies. Always use the black food pusher, never put fingers or utensils down the chute."
+          en: "Extra-wide chute fits medium fruits and veggies. Always use the black food pusher; never put fingers or utensils down the chute."
         }
       },
       {
@@ -2004,7 +2091,7 @@ const APPLIANCES = [
       ],
       en: [
         "Ensure the pulp bin (left), stainless filter basket, lid, and 1.25 L pitcher (right) are properly seated.",
-        "Lift the stainless safety locking arm over the lid until it clicks upright, the motor will not start unless locked.",
+        "Lift the stainless safety locking arm over the lid until it clicks upright; the motor will not start unless locked.",
         "Turn the dial to Speed 1 (soft fruit) or Speed 2 (hard produce like carrots/apples), or hold left for Pulse.",
         "Feed produce down the chute using the black food pusher only (never fingers).",
         "When done, turn the dial back to 0, unplug, then lower the locking arm to disassemble and rinse the filter right away."
@@ -2040,7 +2127,7 @@ const APPLIANCES = [
         },
         how: {
           es: "Gira hacia el símbolo de ondas y sostenlo 2–3 segundos; al soltarlo, un resorte lo devuelve automáticamente a 0.",
-          en: "Turn left to the waveform symbol and hold 2–3 seconds; releasing springs it automatically back to 0."
+          en: "Turn left to the waveform symbol and hold 2–3 seconds; it springs back to 0 automatically when released."
         },
         tip: {
           es: "Muy útil al final para expulsar restos de jugo retenidos en el filtro.",
@@ -2136,7 +2223,7 @@ const TROUBLESHOOTING = {
       q: { es: "Muestra una 'H' después de apagar o suena el ventilador", en: "'H' remains after shut-off or fan keeps running" },
       a: {
         es: "Es funcionamiento normal según el manual: 'H' indica vidrio aún caliente (no tocar ni limpiar hasta que se apague) y el ventilador enfría la electrónica unos minutos.",
-        en: "Normal behavior per manual: 'H' warns of residual glass heat (wait before wiping) and the cooling fan runs briefly to cool internal electronics."
+        en: "This is normal: 'H' warns of residual glass heat (wait before wiping), and the cooling fan runs briefly to cool internal electronics."
       }
     },
     {
@@ -2159,7 +2246,7 @@ const TROUBLESHOOTING = {
       q: { es: "No arranca tras elegir tiempo o menú", en: "Won't start after setting time or program" },
       a: {
         es: "Comprueba que la puerta esté completamente cerrada (sin restos en el pestillo) y pulsa el botón azul Inicio / +30s (▶) para iniciar.",
-        en: "Make sure the door latches shut cleanly (check for food debris around the catch) and press the blue Start / +30s (▶) button."
+        en: "Make sure the door latches shut cleanly (check for food debris around the latch) and press the blue Start / +30s (▶) button."
       }
     },
     {
@@ -2228,21 +2315,21 @@ const TROUBLESHOOTING = {
       q: { es: "No responde al control remoto", en: "Remote control is not responding" },
       a: {
         es: "Según el manual LG: comprueba que nada tape el sensor inferior debajo del logo central LG, retira obstáculos entre el control y el TV, o reemplaza las pilas del control. Mientras tanto puedes encenderlo con el botón físico inferior.",
-        en: "Per LG manual: check nothing blocks the IR receiver under the center LG logo, clear obstacles in front of the TV, or replace the remote batteries. You can also use the bottom physical button."
+        en: "Check that nothing blocks the IR receiver under the center LG logo, clear obstacles in front of the TV, or replace the remote batteries. You can also use the physical button on the bottom bezel."
       }
     },
     {
       q: { es: "El televisor se apaga solo de repente", en: "TV turns off unexpectedly" },
       a: {
         es: "El manual LG indica que el equipo incluye apagado automático a los 15 minutos cuando no hay señal de entrada ni uso del control remoto, además de temporizadores configurados en Energía.",
-        en: "Per LG manual, auto shut-off turns the TV off after 15 minutes with no signal or remote activity, or if a sleep/power timer is enabled."
+        en: "Auto shut-off turns the TV off after 15 minutes with no signal or remote activity, or if a sleep/power timer is enabled."
       }
     },
     {
       q: { es: "Pantalla negra, parpadeo o 'Sin señal' en HDMI", en: "No picture or 'No Signal' via HDMI" },
       a: {
         es: "Verifica la toma eléctrica, revisa que el cable HDMI (de bisel delgado <10 mm y certificado) esté firme en el puerto y elige la entrada correcta (HDMI 1/2/3) con Input (🔌). Un ligero parpadeo al encender en frío es normal en el panel.",
-        en: "Check wall power, ensure a certified slim HDMI cable (<10 mm plug) is seated firmly, and switch to HDMI 1/2/3 via Input (🔌). Slight flicker when cold-booting is normal per LG."
+        en: "Check wall power, ensure a certified slim HDMI cable (<10 mm plug) is seated firmly, and switch to HDMI 1/2/3 via Input (🔌). A slight flicker when turning on from cold is normal."
       }
     }
   ],
@@ -2251,14 +2338,14 @@ const TROUBLESHOOTING = {
       q: { es: "Suena una alarma o pitidos continuos", en: "Door or temperature alarm beeping" },
       a: {
         es: "Es la alarma de puerta abierta (> ~80 s) o temperatura elevada tras un corte eléctrico o carga abundante. Empuja los 3 cajones del congelador hasta el fondo, revisa que ninguna botella impida el cierre y limpia las juntas magnéticas.",
-        en: "Open-door alert (> ~80 s) or high-temp warning after power outage/heavy loading. Push all 3 freezer drawers fully in, ensure no tall bottles block the door, and wipe magnetic seals clean."
+        en: "Open-door alert (after ~80 seconds) or high-temperature warning after a power outage or heavy loading. Push all 3 freezer drawers fully in, ensure no tall bottles block the door, and wipe magnetic seals clean."
       }
     },
     {
       q: { es: "Enfría poco o disparejo en estantes", en: "Weak or uneven cooling inside fridge" },
       a: {
         es: "No bloquees la placa trasera AutoSense ni los ductos No Frost con alimentos pegados al fondo, deja espacio para circular el aire frío y no introduzcas ollas calientes.",
-        en: "Leave air space in front of the rear AutoSense plate and No Frost vents, do not push food flush against the back wall or place hot pots inside."
+        en: "Leave space in front of the rear AutoSense plate and No Frost vents. Do not push food flush against the back wall or place hot pots inside."
       }
     },
     {
@@ -2274,7 +2361,7 @@ const TROUBLESHOOTING = {
       q: { es: "No enciende al mover el selector a '1' o '2'", en: "Unit does not run when switched to '1' or '2'" },
       a: {
         es: "Según el manual Oster: el brazo de seguridad metálico no está bien enganchado o la tapa/filtro no encajan completamente. Desenchufa, ensambla canasta, filtro, tapa y traba el brazo en sus ranuras.",
-        en: "Per Oster manual: the metal safety locking arm may not be latched firmly, or parts are misaligned. Unplug, reseat basket, stainless filter, and lid, then lock the arm securely."
+        en: "The metal safety locking arm may not be latched firmly, or parts may be misaligned. Unplug, reseat the basket, stainless filter, and lid, then lock the arm securely."
       }
     },
     {
@@ -2288,7 +2375,7 @@ const TROUBLESHOOTING = {
       q: { es: "Pulpa muy húmeda o goteo entre borde y tapa", en: "Very wet pulp or juice dripping from lid rim" },
       a: {
         es: "Según el manual Oster: introduce frutas/vegetales más despacio por el tubo de alimentación (tras esperar 10 s encendido al inicio) y limpia la malla con cepillo de nylon bajo agua caliente si las fibras la obstruyen.",
-        en: "Per Oster manual: feed produce more slowly after waiting 10 s at startup, and scrub the stainless mesh under hot water with a nylon brush if fibers clog the screen."
+        en: "Feed produce more slowly after letting the juicer run for 10 seconds at startup, and scrub the stainless mesh under hot water with a nylon brush if fibers clog the screen."
       }
     }
   ]
@@ -2522,7 +2609,7 @@ function buildDetailBlock(ctrl, customOverride) {
           <h3>${t(customOverride.customTitle)}</h3>
         </div>
         <p>${t(customOverride.customDesc)}</p>
-        <p class="detail-how"><strong>${currentLang === "es" ? "Cómo usarlo:" : "How to use:"}</strong> ${t(customOverride.customHow)}</p>
+        ${customOverride.customHow ? `<p class="detail-how"><strong>${currentLang === "es" ? "Cómo usarlo:" : "How to use:"}</strong> ${t(customOverride.customHow)}</p>` : ""}
       </div>`;
   }
 
@@ -2571,8 +2658,8 @@ function renderAppliancesWorkspace() {
     </button>`).join("");
 
   const hintText = (st.view === "parts" && app.partsHotspots)
-    ? (currentLang === "es" ? "Toca los puntos (1 a 3) en la imagen" : "Tap points (1 to 3) on the photo")
-    : (currentLang === "es" ? `Toca cualquier número (1 a ${app.controls.length}) en la foto` : `Tap any number (1 to ${app.controls.length}) on the photo`);
+    ? (currentLang === "es" ? "Toca los puntos (1 a 3) en la imagen" : "Tap any numbered point (1–3) on the photo")
+    : (currentLang === "es" ? `Toca cualquier número (1 a ${app.controls.length}) en la foto` : `Tap any number (1–${app.controls.length}) on the photo`);
 
   let inspectorContent = "";
   if (activeInspectorTab === "controls") {
@@ -2647,7 +2734,7 @@ function renderAppliancesWorkspace() {
                 ${currentLang === "es" ? "Controles" : "Controls"} (${app.controls.length})
               </button>
               <button type="button" role="tab" class="tab-btn ${activeInspectorTab === "steps" ? "active" : ""}" data-itab="steps">
-                ${currentLang === "es" ? "Paso a paso" : "Step by step"}
+                ${currentLang === "es" ? "Paso a paso" : "Step-by-step"}
               </button>
               <button type="button" role="tab" class="tab-btn ${activeInspectorTab === "trouble" ? "active" : ""}" data-itab="trouble">
                 ${currentLang === "es" ? "Soluciones" : "Troubleshooting"}
@@ -2724,20 +2811,20 @@ function renderStayWorkspace() {
     bodyHtml = `
       <div class="stay-grid">
         <div class="stay-copy">
-          <h2>${isEs ? "Ingresa al departamento con tu código" : "Enter the apartment with your code"}</h2>
+          <h2>${isEs ? "Ingresa al departamento con tu código" : "Self check-in with your door code"}</h2>
           <p>${isEs
             ? "Acceso autónomo con cerradura electrónica LOKSET usando el código enviado por el chat de tu reserva."
-            : "Keyless self check-in with the LOKSET smart lock using the code sent through your booking chat."}</p>
+            : "Keyless self check-in via the LOKSET smart lock using the code sent in your reservation chat."}</p>
           <ol class="guide-list">
             <li><span class="step-num">1.</span><span>${isEs
               ? "<strong>Recepción 24/7 (Edificio Cielo):</strong> presenta tu documento de identidad físico vigente y tu código QR para habilitar el ingreso al edificio y ascensores."
-              : "<strong>24/7 front desk (Edificio Cielo):</strong> present your valid physical photo ID and QR code to activate building and elevator access."}</span></li>
+              : "<strong>24/7 front desk (Edificio Cielo):</strong> show your valid physical photo ID and QR code to activate building and elevator access."}</span></li>
             <li><span class="step-num">2.</span><span>${isEs
               ? "<strong>En la puerta del estudio:</strong> toca suavemente la pantalla negra de la cerradura LOKSET para encender el teclado numérico."
-              : "<strong>At the studio door:</strong> gently tap the black touch screen on the LOKSET lock to wake the keypad."}</span></li>
+              : "<strong>At the studio door:</strong> gently tap the black touchscreen on the LOKSET lock to wake the keypad."}</span></li>
             <li><span class="step-num">3.</span><span>${isEs
               ? "<strong>Digita tu código y presiona #:</strong> ingresa tu código personal y pulsa <strong>#</strong> abajo a la derecha (activo desde las 3:00 p. m. del check-in hasta las 11:00 a. m. del check-out)."
-              : "<strong>Enter your code and press #:</strong> type your personal access code and tap <strong>#</strong> at bottom right (active from 3:00 PM check-in until 11:00 AM check-out)."}</span></li>
+              : "<strong>Enter your code and press #:</strong> type your personal access code and tap <strong>#</strong> in the bottom right (active from 3:00 PM check-in to 11:00 AM check-out)."}</span></li>
             <li><span class="step-num">4.</span><span>${isEs
               ? "<strong>Abre y asegura al salir:</strong> baja la manija para abrir. Al salir, verifica siempre que la puerta quede cerrada."
               : "<strong>Unlock and secure when leaving:</strong> push the handle down to open. Always confirm the door latches shut behind you."}</span></li>
@@ -2755,17 +2842,17 @@ function renderStayWorkspace() {
           <h2>${isEs ? "Comunícate con recepción 24/7" : "Reach the 24/7 front desk"}</h2>
           <p>${isEs
             ? "Usa el citófono ubicado junto a la entrada del estudio para hablar directamente con seguridad y portería."
-            : "Use the intercom next to the studio door to speak directly with Edificio Cielo security and reception."}</p>
+            : "Use the intercom next to the studio door to speak directly with Edificio Cielo security and the front desk."}</p>
           <ol class="guide-list">
             <li><span class="step-num">1.</span><span>${isEs
               ? "<strong>Llamar a recepción:</strong> presiona el botón con el ícono de conserjería o marca la extensión de portería indicada en el citófono."
-              : "<strong>Calling reception:</strong> press the concierge icon button or dial the lobby extension shown on the intercom."}</span></li>
+              : "<strong>Calling the front desk:</strong> press the concierge icon button or dial the lobby extension shown on the intercom."}</span></li>
             <li><span class="step-num">2.</span><span>${isEs
               ? "<strong>Cuándo usarlo:</strong> solicita asistencia del edificio, atiende avisos de portería o reporta cualquier emergencia."
               : "<strong>When to use it:</strong> ask for building assistance, answer lobby calls, or report any urgent issue."}</span></li>
             <li><span class="step-num">3.</span><span>${isEs
               ? "<strong>Entregas y delivery:</strong> recepción puede avisarte cuando llegue un pedido. Los repartidores no suben; baja a recibirlo en la entrada."
-              : "<strong>Deliveries:</strong> reception may buzz you when an order arrives. Couriers cannot go upstairs, so please meet them at the main entrance."}</span></li>
+              : "<strong>Deliveries:</strong> the front desk may buzz you when an order arrives. Delivery drivers cannot go upstairs, so please meet them at the main entrance."}</span></li>
           </ol>
         </div>
         <div class="stay-media">
@@ -2782,7 +2869,7 @@ function renderStayWorkspace() {
           <div class="stay-callout">
             ${isEs
               ? "<strong>Reglamento del edificio:</strong> no se admiten visitas externas dentro del departamento durante la estadía."
-              : "<strong>Building rule:</strong> outside visitors are not permitted inside the apartment during your stay."}
+              : "<strong>Building rule:</strong> outside visitors are not permitted in the studio during your stay."}
           </div>
         </div>
       </div>`;
@@ -2790,14 +2877,14 @@ function renderStayWorkspace() {
     bodyHtml = `
       <div class="stay-grid">
         <div class="stay-copy">
-          <h2>${isEs ? "Lava tu ropa con KiosoftWash" : "Use the building laundry with KiosoftWash"}</h2>
+          <h2>${isEs ? "Lava tu ropa con KiosoftWash" : "Use the building laundry with KioSoft Wash"}</h2>
           <p>${isEs
             ? "Lavandería de pago disponible 24/7 en el edificio con conexión Bluetooth y pago por PayPal."
-            : "Paid 24/7 building laundry with direct Bluetooth connection and PayPal checkout."}</p>
+            : "24/7 pay-per-use building laundry room with Bluetooth pairing and PayPal checkout."}</p>
           <ol class="guide-list">
             <li><span class="step-num">1.</span><span>${isEs
               ? "<strong>Ingresa a KiosoftWash:</strong> activa el Bluetooth de tu celular y abre la aplicación KiosoftWash."
-              : "<strong>Open KiosoftWash:</strong> enable Bluetooth on your phone and open the KiosoftWash app."}</span></li>
+              : "<strong>Open KioSoft Wash:</strong> enable Bluetooth on your phone and open the KioSoft Wash app."}</span></li>
             <li><span class="step-num">2.</span><span>${isEs
               ? "<strong>Selecciona la lavadora (1 al 6):</strong> ingresa el número de la máquina que vas a utilizar. En Edificio Cielo están numeradas del 1 al 6."
               : "<strong>Select washer 1 to 6:</strong> enter the number of the machine you want to use (numbered 1 to 6 at Edificio Cielo)."}</span></li>
@@ -2806,10 +2893,10 @@ function renderStayWorkspace() {
               : "<strong>Automatic pairing:</strong> the app connects directly via Bluetooth to the selected machine. Wait for confirmation."}</span></li>
             <li><span class="step-num">4.</span><span>${isEs
               ? "<strong>Paga $4,00 vía PayPal:</strong> la acreditación es automática e inmediata, sin solicitar activación a administración."
-              : "<strong>Pay $4.00 via PayPal:</strong> activation is automatic and immediate with no need to contact building management."}</span></li>
+              : "<strong>Pay $4.00 via PayPal:</strong> activation is instant and automatic, with no need to contact building management."}</span></li>
             <li><span class="step-num">5.</span><span>${isEs
               ? "<strong>Prepara el lavado:</strong> coloca tu ropa y lleva tu propio detergente líquido. Retira tus prendas al terminar el ciclo."
-              : "<strong>Load your laundry:</strong> add your clothes and bring your own liquid detergent. Remove clothes promptly once finished."}</span></li>
+              : "<strong>Load your laundry:</strong> load your clothes and bring your own liquid detergent. Please remove your laundry promptly when the cycle ends."}</span></li>
           </ol>
         </div>
         <div class="stay-media">
@@ -2832,7 +2919,7 @@ function renderStayWorkspace() {
           <div class="stay-callout">
             ${isEs
               ? "<strong>Importante:</strong> verifica antes de pagar que el número ingresado en la aplicación (1 al 6) corresponda a la lavadora física que vas a utilizar."
-              : "<strong>Important:</strong> verify before paying that the number entered in the app (1 to 6) matches the physical machine you plan to use."}
+              : "<strong>Important:</strong> before paying, double-check that the machine number entered in the app (1–6) matches the washer you are using."}
           </div>
           <p class="stay-meta-line">${isEs
             ? "Usa solo detergente líquido, limpia el filtro de pelusa si utilizas secadora, no laves zapatos ni acolchados y no cuelgues ropa en las ventanas."
@@ -2846,7 +2933,7 @@ function renderStayWorkspace() {
       <h1>${isEs ? "Llegada y servicios del edificio" : "Arrival and building services"}</h1>
       <p>${isEs
         ? "Instrucciones directas para entrar al estudio, hablar con recepción y usar la lavandería del edificio."
-        : "Direct instructions for smart-lock entry, front desk intercom, and the building laundry."}</p>
+        : "Quick instructions for smart-lock entry, the front desk intercom, and the building laundry room."}</p>
     </div>
 
     <div class="stay-shell">
@@ -2898,6 +2985,9 @@ function applyTheme(theme, persist) {
 
 function render() {
   document.documentElement.lang = currentLang;
+  document.title = currentLang === "es"
+    ? "Casa Bonita · Guía del estudio (Edificio Cielo, Quito)"
+    : "Casa Bonita · Studio Guide (Edificio Cielo, Quito)";
   document.getElementById("esBtn").classList.toggle("active", currentLang === "es");
   document.getElementById("enBtn").classList.toggle("active", currentLang === "en");
   document.getElementById("esBtn").setAttribute("aria-pressed", String(currentLang === "es"));
